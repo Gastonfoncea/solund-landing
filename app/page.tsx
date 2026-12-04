@@ -73,7 +73,7 @@ const PRIVATE = [
     body: "It knows an app is blocked, not what’s inside it.",
   },
   {
-    title: "Stays on your phone.",
+    title: "Your history stays on your phone.",
     body: "No account, no sign-up.",
   },
   {
