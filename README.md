@@ -27,6 +27,9 @@ Los hechos de "Solund at a glance" (home) y de `/llms.txt` salen de
 en el PR de STE-154: al tocar un dato, actualizar `dateModified` en
 `app/lib/guides.ts`.
 
+Cómo se trabaja el SEO, AEO y GEO del sitio (reglas, rutina, plan y cómo se
+agrega una guía): `distribution/usa/seo/PLAYBOOK.md` en `solund-distribution`.
+
 ## Desarrollo
 
 ```bash
