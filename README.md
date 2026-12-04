@@ -16,7 +16,8 @@ Todas las rutas son estáticas — no hay backend ni base de datos.
 
 | Ruta | Qué es |
 | --- | --- |
-| `/` | Landing |
+| `/` | Landing (dirección D, "Sol de póster") |
+| `/faq` | Las 8 preguntas con la respuesta larga. La home muestra 5 cortas; las dos salen de `app/lib/faq.ts` |
 | `/privacy` | Privacy Policy |
 | `/terms` | Terms of Use |
 | `/how-to-stop-scrolling-in-bed`, `/best-app-blockers-for-mornings`, `/solund-vs-opal`, `/solund-vs-brick` | Guías por intención (STE-154). Registro en `app/lib/guides.ts`, plantilla en `app/components/guide-page.tsx` |
@@ -56,24 +57,31 @@ rubro antes del submit.
 Sale entero de la app iOS, no al revés:
 
 - **Color** — los tokens de `app/globals.css` son los mismos que
-  `steptime/DesignSystem/Theme.swift`. El `horizon` es `DawnBackground`; el
-  `unlock` es `Theme.unlockGradient`, y como en la app aparece **una sola vez**,
-  en el cierre: es el clímax, no un fondo más.
-- **Tipografía** — una sola familia, porque la app es toda SF Pro y la jerarquía
-  la hacen el peso y el ancho. Archivo es variable en `wght` y `wdth`, así que
-  `.numeral` (wdth 125 / wght 900) reproduce los numerales héroe de
-  `MissionView` y `.font-display` (wdth 112) el resto.
-- **Movimiento** — la curva es `--ease-out-swift`, la `.easeOut` de SwiftUI que
-  usa toda la app. Una entrada escalonada al cargar y reveals al scrollear; nada
-  más.
+  `steptime/DesignSystem/Theme.swift`, más los dos anillos del ícono
+  (`peach` #FFB870 y `cream` #FFF3E2). La home es el ícono hecho página: de
+  la noche (`night`) a las bandas brasa → naranja → durazno y el día en crema.
+  El naranja se gasta solo en esas bandas, en el sol y en el CTA. Sobre crema,
+  el texto secundario es `umber` (`muted` no llega a AA ahí).
+- **Sol** — `app/components/sun.tsx` es la geometría exacta del ícono de la
+  app (12 rayos en gota y tres discos), exportada del Figma. Va en la marca, en
+  el hero (desktop) y en el cierre; `icon.svg` y `apple-icon` usan el mismo
+  dibujo.
+- **Tipografía** — una sola familia, Archivo, porque la app es toda SF Pro y la
+  jerarquía la hacen el peso y el ancho. Es variable en `wght` y `wdth`:
+  `.poster` (wdth 62 / 900) para titulares de póster, `.numeral` (wdth 125 /
+  900) para los numerales héroe de `MissionView` y wdth 100 para el texto.
+  `.font-display` (wdth 112) queda para guías y legales.
+- **Movimiento** — uno solo: al scrollear, el color de cada banda sube sobre
+  el de la anterior (`.band` / `.band-light`, con `animation-timeline`). Es
+  aditivo: sin soporte, sin JavaScript o con `prefers-reduced-motion` se ve la
+  banda terminada, y el texto nunca depende de la animación.
 
 ## Screenshots
 
-`app/shots/*.png` son las capturas reales del simulador — las mismas que van al
-App Store, generadas con `ScreenshotHost.swift` (`SCREENSHOT_SCREEN=mission`,
-etc.) y reducidas al 50% (660×1434). No son mockups: si la UI de la app cambia,
-la landing miente hasta que se regeneren desde `assets/appstore/raw/`.
-
-Son **dos**, no las cuatro del set: la home prueba que la alarma existe y la
-misión prueba la idea entera. `unlock` y `stats` se sacaron porque repetían lo
-que el texto ya dice — el unlock, además, es la sección naranja del cierre.
+`app/shots/shield.png` es la captura real del shield ("Instagram can wait.")
+del simulador, exportada del frame D del Figma (la imagen original) a resolución
+completa (1320×2868); `next/image` la sirve en AVIF/WebP al tamaño de cada
+recorte. No es un mockup: si la UI de la app cambia, la landing miente hasta
+que se regenere. En mobile va en el hero, sin marco (su fondo es el mismo
+#15100F de la página); en desktop, recortada a media altura en la banda
+naranja.

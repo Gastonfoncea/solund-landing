@@ -16,6 +16,15 @@
   --color-ember: #c24a18;
   --color-flare: #ff8a3c;
 
+  /* Los anillos del ícono (AppIcon.png): durazno y el centro crema. Con
+     night, ember y signal son las cinco bandas de la home (dirección D):
+     la página va de la noche al día como el ícono va del borde al centro. */
+  --color-peach: #ffb870;
+  --color-cream: #fff3e2;
+  /* Texto secundario sobre crema. `muted` está pensado para fondo oscuro y
+     sobre crema no llega a AA; este sí (7:1 sobre `cream`). */
+  --color-umber: #5c4d44;
+
   /* Una sola familia, como en la app: la jerarquía la hacen peso y ancho. */
   --font-sans: var(--font-archivo);
   --font-display: var(--font-archivo);
@@ -77,130 +86,64 @@
   line-height: 0.86;
 }
 
-@utility pill {
-  /* La cápsula de la app: 12px bold, kerning 1.8 sobre 13px ≈ 0.14em,
-     fondo al 8% y borde al 35% del color que la pinte. */
-  display: inline-flex;
-  align-items: center;
-  border-radius: 9999px;
-  border-width: 1px;
-  padding-inline: 0.9rem;
-  padding-block: 0.42rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+@utility poster {
+  /* Titulares de póster (dirección D): Archivo condensada al mínimo del eje
+     `wdth` (62) y en negro (900). Solo para titulares grandes; el texto
+     corrido queda en wdth 100. */
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 62;
+  font-weight: 900;
+  letter-spacing: -0.01em;
 }
 
-@utility grain {
-  /* Grano: rompe el plano del fondo para que el degradado no bandee. */
-  position: relative;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.04;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+@utility on-light {
+  /* Superficies claras (crema, durazno, naranja): el foco en naranja se
+     pierde, así que pasa a grafito. */
+  & :focus-visible {
+    outline-color: var(--color-night);
   }
 }
 
-@utility horizon {
-  /* El "horizonte de luz" de la app: el tope se mantiene oscuro a cualquier
-     hora y solo el borde inferior se enciende. El contenido vive arriba, así
-     que siempre queda sobre fondo oscuro y legible. */
-  background-image:
-    radial-gradient(
-      120% 60% at 50% 116%,
-      rgba(255, 140, 70, 0.4) 0%,
-      rgba(194, 74, 24, 0.19) 32%,
-      rgba(52, 34, 30, 0.48) 62%,
-      transparent 78%
-    ),
-    linear-gradient(to bottom, #15100f 0%, #15100f 46%, #1d1614 78%, #241b18 100%);
-}
+/* ── El amanecer de la home ────────────────────────────────────────────
+   El único momento de movimiento del sitio: al scrollear, el color de cada
+   banda sube desde abajo sobre el de la anterior (noche → brasa → naranja
+   → durazno → crema), como el `MissionDawn` de la app pero en planos.
 
-@utility unlock {
-  /* `Theme.unlockGradient`: ámbar UNIFORME, no horizonte. Es la única
-     superficie de la marca donde el naranja va full-bleed y el texto se
-     invierte a oscuro — en la app aparece una sola vez, al completar la
-     misión. Acá también aparece una sola vez, en el cierre. */
-  background-image: linear-gradient(
-    to bottom,
-    var(--color-ember) 0%,
-    var(--color-signal) 50%,
-    var(--color-flare) 100%
-  );
-}
-
-@utility phone {
-  /* Marco de iPhone. Los radios van en porcentaje porque el teléfono es
-     fluido: 12.8% del ancho / 5.9% del alto es el radio real de la pantalla
-     (~55pt sobre 430×932). El bisel es un padding, no un borde, así que la
-     captura queda inscrita sin recortarse. */
+   Es aditivo a propósito: la banda (`.band`) ya tiene su color final en la
+   capa de luz (`.band-light`), así que sin soporte de `animation-timeline`,
+   sin JavaScript o con `prefers-reduced-motion`, se ve la banda terminada.
+   El texto nunca depende de la animación: está en el HTML, encima de la
+   capa. La subida termina cuando el borde superior de la banda subió el 45%
+   de la pantalla, antes de que el texto llegue a la zona de lectura. */
+@utility band {
   position: relative;
-  padding: 1.5%;
-  border-radius: 12.8% / 5.9%;
-  background-color: #0b0807;
-  box-shadow:
-    0 0 0 1px rgba(255, 247, 240, 0.09),
-    0 32px 70px -24px rgba(0, 0, 0, 0.85),
-    0 0 90px -30px rgba(255, 110, 44, 0.35);
-
-  & img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 11.4% / 5.3%;
-  }
+  isolation: isolate;
+  overflow: hidden;
+  view-timeline: --band block;
 }
 
-/* Entrada: una sola secuencia escalonada al cargar. Más memorable que veinte
-   micro-interacciones sueltas. */
-@keyframes rise {
+@utility band-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform-origin: bottom;
+}
+
+@keyframes dawn {
   from {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: scaleY(0);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
 
-/* El unlock de la app: la pantalla se enciende de golpe y el contenido crece
-   apenas. Acá lo hereda el teléfono del hero. */
-@keyframes wake {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.965);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .enter {
-    animation: rise 0.8s var(--ease-out-swift) both;
-  }
-
-  .enter-wake {
-    animation: wake 1.1s var(--ease-out-swift) both;
-  }
-}
-
-/* Reveals al scrollear. Aditivo a propósito: si el navegador no soporta
-   animation-timeline, el contenido ya está visible y no se rompe nada. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 4% cover 24%;
+    .band-light {
+      animation: dawn linear both;
+      animation-timeline: --band;
+      animation-range: entry 0% entry 45%;
     }
   }
 }

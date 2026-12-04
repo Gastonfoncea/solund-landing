@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Phone } from "@/app/components/phone";
+import { StoreButton } from "@/app/components/store-button";
+import { Sun } from "@/app/components/sun";
 import { FACTS } from "@/app/lib/facts";
-import { FAQ } from "@/app/lib/faq";
+import { FAQ_PAGE, homeFaq } from "@/app/lib/faq";
 import { GUIDES, guidePath } from "@/app/lib/guides";
 import { PRICING, SITE } from "@/app/lib/site";
 import { homeJsonLd, serializeJsonLd } from "@/app/lib/structured-data";
+import shieldShot from "@/app/shots/shield.png";
 
 /* STE-152: título y descripción con la categoría ("app blocker") y la mañana.
    Canonical en www, que es donde sirve el sitio. */
@@ -28,23 +31,27 @@ export const metadata: Metadata = {
   },
 };
 
-const STEPS = [
-  {
-    n: "01",
-    title: "Set the alarm.",
-    body: "Pick a time and choose which apps to lock. Instagram, TikTok, whatever steals the first hour. Phone and Messages are never blocked.",
-  },
-  {
-    n: "02",
-    title: "It rings. They lock.",
-    body: "Solund rings through Silent and Focus, then closes the apps you chose. Not a reminder. A wall.",
-  },
-  {
-    n: "03",
-    title: "Walk to open the day.",
-    body: "Thirty steps — about as far as the kitchen. The wall comes down and stays down. That's the whole trade.",
-  },
-];
+/* Dirección D, "Sol de póster" (Figma, página "Landing · Alternativas"):
+   el ícono hecho página. Arriba es de noche y el sol sale del borde; al
+   bajar, las bandas planas del ícono (brasa, naranja, durazno, crema) cuentan
+   la mañana hasta el día. Todo es server component: el texto está en el HTML
+   y se ve sin JavaScript y sin animación. */
+
+/** Ancho y márgenes de todas las secciones (80 px a los lados en 1440). */
+const WRAP = "mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-20";
+
+/** Titular de sección: póster condensado. */
+const H2 = "poster text-[clamp(3rem,6.7vw,6rem)] leading-[0.95] text-balance";
+
+/** Titular de cada banda: el paso de la mañana. */
+const BAND_H3 =
+  "poster text-[clamp(3.4rem,7.5vw,6.75rem)] leading-[0.95] text-balance";
+
+/** Texto corrido de las bandas (wdth 100). */
+const BAND_BODY = "max-w-[30rem] text-[1.0625rem] leading-relaxed";
+
+const SHIELD_ALT =
+  "Solund’s block screen on iPhone: the Solund sun above the message “Instagram can wait.” and “Walk 30 steps.”";
 
 /* STE-154: qué pregunta contesta cada guía, para la sección de links. */
 const GUIDE_BLURBS: Record<(typeof GUIDES)[number]["slug"], string> = {
@@ -74,6 +81,8 @@ const NEVER = [
 ];
 
 export default function Home() {
+  const faq = homeFaq();
+
   return (
     <>
       <script
@@ -81,364 +90,347 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd()) }}
       />
 
-      {/* ── Hero ─────────────────────────────────────────────────
-          El teléfono a la derecha, grande, y desbordando por abajo: la mitad
-          inferior de la home es degradado vacío, así que recortarla no pierde
-          nada y hace que la pantalla se sienta más cerca. */}
-      <section className="horizon grain relative overflow-hidden">
-        <div className="relative z-10 mx-auto grid min-h-[92svh] max-w-6xl items-center gap-y-14 px-6 pt-32 sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-16">
-          <div className="pb-20 lg:pb-0">
-            <p
-              className="enter pill border-signal/35 bg-signal/8 text-signal"
-              style={{ animationDelay: "0ms" }}
-            >
-              For iPhone · Now on the App Store
-            </p>
+      {/* ── Hero: la noche ───────────────────────────────────────
+          En desktop, el sol del ícono sale enorme del borde inferior. En
+          mobile, el primer viewport muestra la prueba: el shield real, sin
+          marco (su fondo es el mismo #15100F de la página), con su sol. */}
+      <section className="relative overflow-hidden bg-night">
+        <div className={`${WRAP} pt-[5.5rem] text-center sm:pt-28 md:pt-36`}>
+          <h1 className="poster mx-auto max-w-[11ch] text-[clamp(3.5rem,16vw,5.75rem)] leading-[0.92] text-cream text-balance md:max-w-[68.75rem] md:text-[clamp(5.5rem,10.3vw,9.25rem)] md:leading-[0.92]">
+            The app blocker that gets you out of bed.
+          </h1>
 
-            <h1
-              className="enter font-display mt-7 max-w-[13ch] text-[clamp(2.7rem,7.6vw,5.4rem)] leading-[0.94] font-extrabold tracking-[-0.035em] text-balance"
-              style={{ animationDelay: "90ms" }}
-            >
-              The app blocker that gets you out of bed.
-            </h1>
-
-            <p
-              className="enter mt-8 max-w-[42ch] text-lg leading-relaxed text-muted"
-              style={{ animationDelay: "180ms" }}
-            >
-              An alarm that locks your apps until you get up and walk. You
-              don&rsquo;t need more willpower at 7am. You need something in the
-              way.
-            </p>
-
-            <div
-              className="enter mt-10 flex flex-wrap items-center gap-x-7 gap-y-4"
-              style={{ animationDelay: "270ms" }}
-            >
-              <a
-                href={SITE.appStoreUrl}
-                className="inline-flex items-center rounded-full bg-signal px-7 py-3.5 text-sm font-bold text-onsignal transition-transform duration-200 ease-[var(--ease-out-swift)] hover:scale-[1.03]"
-              >
-                Download on the App Store
-              </a>
-              <Link
-                href="#how"
-                className="text-sm text-muted underline decoration-faint underline-offset-[6px] transition-colors hover:text-ink hover:decoration-signal"
-              >
-                See how it works
-              </Link>
-            </div>
-          </div>
-
-          <div className="enter-wake -mb-24 flex justify-center sm:-mb-32 lg:-mb-40 lg:justify-end">
-            <Phone
-              shot="home"
-              priority
-              sizes="(min-width: 1024px) 400px, (min-width: 640px) 320px, 260px"
-              className="w-[260px] sm:w-[320px] lg:w-[400px]"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── La tesis ─────────────────────────────────────────── */}
-      <section className="border-y border-faint/20">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-          <blockquote className="reveal font-display max-w-[22ch] text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[1.04] font-extrabold tracking-[-0.03em] text-balance">
-            At 7am, willpower doesn&rsquo;t exist.{" "}
-            <span className="text-signal">Friction does.</span>
-          </blockquote>
-          <p className="reveal mt-9 max-w-[52ch] text-base leading-relaxed text-muted sm:text-lg">
-            Every other alarm asks you to decide. Snooze or get up. At the worst
-            possible moment, half asleep, with the whole internet one thumb
-            away. Solund removes the decision and leaves one door open — the one
-            that requires standing up.
+          <p className="mx-auto mt-4 max-w-[22rem] text-base leading-normal text-ink sm:max-w-[37.5rem] md:mt-7 md:text-xl md:leading-[1.5]">
+            Solund keeps Instagram, TikTok and other distracting apps locked
+            every morning until you get out of bed and walk. Your alarm turns
+            off normally.
           </p>
+
+          <div className="mt-5 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-center sm:gap-5 md:mt-7">
+            <StoreButton href={SITE.appStoreUrl} />
+            <p className="text-[0.9rem] text-ink sm:text-[0.95rem]">
+              {PRICING.trialDays} days free, then {PRICING.annual} a year.
+            </p>
+          </div>
+        </div>
+
+        {/* Mobile: el shield real, recortado entre el sol y el texto. */}
+        <div className="relative mx-auto mt-1 aspect-[390/304] w-full max-w-[26rem] overflow-hidden md:hidden">
+          <Image
+            src={shieldShot}
+            alt={SHIELD_ALT}
+            sizes="(min-width: 768px) 1px, 100vw"
+            className="absolute inset-x-0 top-0 h-auto w-full -translate-y-[27.5%]"
+          />
+        </div>
+
+        {/* Desktop: medio sol, del tamaño del póster. Decorativo. */}
+        <div className="relative mx-auto mt-4 hidden aspect-[2/1] w-[min(65rem,100%)] overflow-hidden md:block">
+          <Sun className="absolute inset-x-0 top-0 aspect-square w-full" />
         </div>
       </section>
 
-      {/* ── Cómo funciona ────────────────────────────────────────
-          Una sola captura: la misión es la única pantalla que explica el
-          producto entero. Las otras dos no agregaban nada que el texto no
-          dijera ya. */}
-      <section id="how" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-x-20 gap-y-16 px-6 py-24 sm:px-10 sm:py-32 lg:grid-cols-[auto_minmax(0,1fr)]">
-          <div className="reveal flex justify-center lg:justify-start">
-            <Phone
-              shot="mission"
-              sizes="(min-width: 1024px) 320px, (min-width: 640px) 300px, 250px"
-              className="w-[250px] sm:w-[300px] lg:w-[320px]"
-            />
-          </div>
-
-          <div>
-            <h2 className="reveal font-display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight font-extrabold tracking-[-0.03em]">
+      {/* ── Cómo funciona: la mañana en tres bandas ──────────────
+          Cada banda es un anillo del ícono, de afuera hacia adentro. El color
+          de cada una sube sobre el de la anterior al scrollear (`.band`, en
+          globals.css): es el único movimiento del sitio. */}
+      <section id="how" aria-labelledby="how-title">
+        {/* 1 · Brasa: suena. Texto en `ink` (4.6:1 sobre brasa). */}
+        <div className="band bg-night text-ink">
+          <div className="band-light bg-ember" aria-hidden="true" />
+          <div
+            className={`${WRAP} grid gap-x-12 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:py-44`}
+          >
+            <h2
+              id="how-title"
+              className="poster text-[1.75rem] leading-none md:col-start-1 md:row-start-1 md:text-[2.75rem]"
+            >
               Three steps, once.
             </h2>
+            {/* Decorativo: el sentido lo llevan el h3 y el texto. */}
+            <p
+              aria-hidden="true"
+              className="numeral mt-6 text-[clamp(6.5rem,28vw,9rem)] whitespace-nowrap text-cream md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0 md:self-center md:justify-self-end md:text-[clamp(8rem,17vw,15.5rem)]"
+            >
+              7:00
+            </p>
+            <h3
+              className={`${BAND_H3} mt-6 md:col-start-1 md:row-start-2 md:mt-20`}
+            >
+              It rings.
+            </h3>
+            <p className={`${BAND_BODY} mt-5 md:col-start-1 md:row-start-3`}>
+              Turn the alarm off like any other. Phone calls are never blocked.
+              Everything else you picked is about to lock.
+            </p>
+          </div>
+        </div>
 
-            <ol className="mt-12 space-y-11">
-              {STEPS.map((step) => (
-                <li key={step.n} className="reveal flex gap-5 sm:gap-7">
-                  <span
-                    className="numeral shrink-0 pt-0.5 text-2xl text-signal"
-                    aria-hidden="true"
-                  >
-                    {step.n}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-xl font-extrabold tracking-[-0.02em]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2.5 max-w-[46ch] text-[0.975rem] leading-relaxed text-muted">
-                      {step.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+        {/* 2 · Naranja: se cierran. El shield real, recortado a media altura
+            y apoyado en el borde de la banda. En mobile ya se vio en el hero. */}
+        <div className="band on-light bg-ember text-onsignal">
+          <div className="band-light bg-signal" aria-hidden="true" />
+          <div
+            className={`${WRAP} grid gap-x-16 md:grid-cols-[minmax(0,1fr)_auto]`}
+          >
+            <div className="py-16 md:self-center md:py-24">
+              <h3 className={BAND_H3}>Instagram can wait.</h3>
+              <p className={`${BAND_BODY} mt-6`}>
+                The apps you picked lock the moment it rings. Instagram,
+                TikTok, whatever steals your first hour. They stay locked until
+                you walk.
+              </p>
+            </div>
+            <div className="relative mt-40 hidden aspect-[440/700] w-[clamp(17rem,30vw,27.5rem)] overflow-hidden rounded-t-[2.75rem] md:block lg:mr-10">
+              <Image
+                src={shieldShot}
+                alt={SHIELD_ALT}
+                sizes="(min-width: 1467px) 440px, (min-width: 768px) 30vw, 1px"
+                className="absolute inset-x-0 top-0 h-auto w-full"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* 3 · Durazno: caminás. El 30 gigante, cortado por el borde. */}
+        <div className="band on-light bg-signal text-onsignal">
+          <div className="band-light bg-peach" aria-hidden="true" />
+          <div
+            className={`${WRAP} grid items-center gap-x-12 py-14 md:grid-cols-2 md:py-32 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]`}
+          >
+            <p
+              aria-hidden="true"
+              className="numeral text-[clamp(13rem,60vw,15rem)] leading-[0.78] whitespace-nowrap md:col-start-2 md:row-start-1 md:text-[26vw] lg:text-[clamp(18rem,34vw,35rem)]"
+            >
+              30
+            </p>
+            <div className="mt-8 md:col-start-1 md:row-start-1 md:mt-0">
+              <h3 className={BAND_H3}>Walk 30 steps.</h3>
+              <p className={`${BAND_BODY} mt-6`}>
+                Out of bed and down the hall. Your iPhone counts every step, and
+                you choose 15, 30 or 50. Reach your number and every blocked app
+                unlocks at once.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ── Solund at a glance (STE-154) ─────────────────────────
-          Los hechos en frases cortas y citables: lo que una persona escanea
-          para decidir y lo que un agente puede citar textual. Salen de
-          `app/lib/facts.ts`, la misma fuente que `/llms.txt`. */}
+          El día: crema hasta el final. Los hechos en frases cortas y
+          citables salen de `app/lib/facts.ts`, la misma fuente que
+          `/llms.txt`. */}
       <section
         id="at-a-glance"
-        className="scroll-mt-24 border-t border-faint/20"
+        className="band on-light scroll-mt-24 bg-peach text-night"
       >
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
-            <div className="reveal">
-              <h2 className="font-display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight font-extrabold tracking-[-0.03em]">
-                Solund at a glance.
-              </h2>
-              <p className="mt-6 max-w-[36ch] text-base leading-relaxed text-muted">
-                Everything you need to decide, in one place.
-              </p>
-              <a
-                href={SITE.appStoreUrl}
-                className="mt-9 inline-flex items-center rounded-full bg-signal px-7 py-3.5 text-sm font-bold text-onsignal transition-transform duration-200 ease-[var(--ease-out-swift)] hover:scale-[1.03]"
-              >
-                Download on the App Store
-              </a>
-            </div>
-
-            <dl className="reveal divide-y divide-faint/20 border-y border-faint/20">
-              {FACTS.map(({ label, value }) => (
-                <div
-                  key={label}
-                  className="grid gap-1.5 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6"
-                >
-                  <dt className="text-sm font-bold text-ink">{label}</dt>
-                  <dd className="text-[0.975rem] leading-relaxed text-muted">
-                    {value}
-                  </dd>
-                </div>
-              ))}
-              <div className="grid gap-1.5 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
-                <dt className="text-sm font-bold text-ink">App Store</dt>
-                <dd className="text-[0.975rem] leading-relaxed text-muted">
-                  <a
-                    href={SITE.appStoreUrl}
-                    className="text-ink underline decoration-faint underline-offset-4 transition-colors hover:decoration-signal"
-                  >
-                    Solund on the App Store
-                  </a>
-                </dd>
-              </div>
-            </dl>
+        <div className="band-light bg-cream" aria-hidden="true" />
+        <div
+          className={`${WRAP} grid gap-10 py-20 md:py-40 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-24`}
+        >
+          <div>
+            <h2 className={H2}>Solund at a glance.</h2>
+            <p className="mt-5 max-w-[22rem] text-lg leading-relaxed text-umber">
+              Everything you need to decide, in one place.
+            </p>
           </div>
+
+          <dl className="border-b border-night/70">
+            {FACTS.map(({ label, value }) => (
+              <div
+                key={label}
+                className="grid gap-1.5 border-t border-night/70 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8"
+              >
+                <dt className="font-display text-sm font-bold">{label}</dt>
+                <dd className="text-[1.0625rem] leading-relaxed">{value}</dd>
+              </div>
+            ))}
+            <div className="grid gap-1.5 border-t border-night/70 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8">
+              <dt className="font-display text-sm font-bold">App Store</dt>
+              <dd className="text-[1.0625rem] leading-relaxed">
+                <a
+                  href={SITE.appStoreUrl}
+                  className="underline decoration-night/40 underline-offset-4 transition-colors hover:decoration-night"
+                >
+                  Solund on the App Store
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      {/* ── Lo que no hace ───────────────────────────────────── */}
-      <section className="border-t border-faint/20 bg-surface/30">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-          <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
-            <div className="reveal">
-              <h2 className="font-display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance">
-                An app that blocks apps should be the last one you trust.
-              </h2>
-              <p className="mt-6 max-w-[42ch] text-base leading-relaxed text-muted">
-                So here is exactly what Solund can and cannot see. The long
-                version is in the{" "}
-                <Link
-                  href="/privacy"
-                  className="text-ink underline decoration-faint underline-offset-4 transition-colors hover:decoration-signal"
-                >
-                  Privacy Policy
-                </Link>
-                .
-              </p>
-            </div>
+      {/* El resto del día, en crema. */}
+      <div className="on-light bg-cream text-night">
+        {/* ── Confianza ──────────────────────────────────────────
+            Lo que Solund ve y lo que no, y una nota corta de quien la hace.
+            Sin foto: la nota va sola, firmada. */}
+        <section className={WRAP}>
+          <div className="border-t border-night/70 pt-20 pb-24 md:pt-28 md:pb-32">
+            <h2 className={`${H2} max-w-[15ch]`}>
+              An app that blocks apps should be the last one you trust.
+            </h2>
+            <p className="mt-7 max-w-[36rem] text-lg leading-relaxed text-umber">
+              So here is exactly what Solund can and cannot see. The long
+              version is in the{" "}
+              <Link
+                href="/privacy"
+                className="text-night underline decoration-night/40 underline-offset-4 transition-colors hover:decoration-night"
+              >
+                Privacy Policy
+              </Link>
+              .
+            </p>
 
-            <ul className="space-y-10">
+            <ul className="mt-14 grid gap-10 md:grid-cols-3 md:gap-12">
               {NEVER.map((item) => (
-                <li
-                  key={item.title}
-                  className="reveal border-l border-signal/35 pl-6"
-                >
-                  <h3 className="font-display text-lg font-extrabold tracking-[-0.02em] sm:text-xl">
+                <li key={item.title}>
+                  <h3 className="poster text-[1.85rem] leading-[1.02]">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-[0.975rem] leading-relaxed text-muted">
-                    {item.body}
-                  </p>
+                  <p className="mt-3 leading-relaxed text-umber">{item.body}</p>
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-      </section>
 
-      {/* ── Precio ───────────────────────────────────────────── */}
-      <section id="price" className="scroll-mt-24 border-t border-faint/20">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-          <div className="grid items-end gap-12 md:grid-cols-2 md:gap-20">
-            <div className="reveal">
-              <h2 className="font-display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight font-extrabold tracking-[-0.03em]">
+            <figure className="mt-20 max-w-[52rem] md:mt-28">
+              <blockquote className="text-[clamp(1.3rem,2.2vw,1.85rem)] leading-snug font-medium">
+                <p>
+                  &ldquo;I built Solund because my phone was the first thing I
+                  touched every morning, and the first hour went with it.&rdquo;
+                </p>
+              </blockquote>
+              <figcaption className="mt-4 text-[0.95rem] text-umber">
+                {SITE.legalEntity}, who makes Solund
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* ── Precio ─────────────────────────────────────────── */}
+        <section id="price" className={`${WRAP} scroll-mt-0`}>
+          <div className="border-t border-night/70 pt-20 pb-24 md:pt-28 md:pb-32">
+            <div className="grid items-end gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:gap-12">
+              <h2 className="poster text-[clamp(5.25rem,24vw,12rem)] leading-[0.85] xl:text-[min(13.5vw,13rem)] xl:whitespace-nowrap">
                 {PRICING.trialDays} days free.
               </h2>
-              <p className="mt-6 max-w-[40ch] text-base leading-relaxed text-muted">
+              <p className="max-w-[30rem] text-lg leading-relaxed text-umber xl:pb-3">
                 Long enough to find out whether your mornings actually change.
                 Cancel from the App Store before it ends and you pay nothing.
               </p>
             </div>
 
-            <dl className="reveal divide-y divide-faint/20 border-y border-faint/20">
-              <div className="flex items-baseline justify-between gap-6 py-5">
-                <dt className="text-base">
-                  Annual
-                  <span className="ml-3 rounded-full bg-signal px-2.5 py-1 align-middle text-[0.65rem] font-bold tracking-[0.1em] text-onsignal uppercase">
-                    Best value
-                  </span>
-                </dt>
-                <dd className="numeral text-2xl">
-                  {PRICING.annual}
-                  <span className="ml-1 text-base font-medium text-muted">
-                    /yr
-                  </span>
-                </dd>
+            <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-12">
+              <dl className="grid gap-10 md:col-span-2 md:grid-cols-2 md:gap-12">
+                <div className="border-t border-night/70 pt-6">
+                  <dt className="font-display font-bold">Annual</dt>
+                  <dd className="numeral mt-3 text-[clamp(3.5rem,6.4vw,5.75rem)]">
+                    {PRICING.annual}
+                  </dd>
+                  <dd className="mt-3 text-umber">
+                    a year, after {PRICING.trialDays} days free
+                  </dd>
+                </div>
+                <div className="border-t border-night/70 pt-6">
+                  <dt className="font-display font-bold">Monthly</dt>
+                  <dd className="numeral mt-3 text-[clamp(3.5rem,6.4vw,5.75rem)]">
+                    {PRICING.monthly}
+                  </dd>
+                  <dd className="mt-3 text-umber">a month, no trial</dd>
+                </div>
+              </dl>
+
+              <div className="border-t border-night/70 pt-6">
+                <StoreButton href={SITE.appStoreUrl} />
+                <p className="mt-5 text-sm leading-relaxed text-umber">
+                  Prices shown in USD. What you actually pay is set by your App
+                  Store region and appears in the app before you confirm.
+                  Subscriptions renew automatically until cancelled. The details
+                  are in the{" "}
+                  <Link
+                    href="/terms"
+                    className="text-night underline decoration-night/40 underline-offset-4 transition-colors hover:decoration-night"
+                  >
+                    Terms of Use
+                  </Link>
+                  .
+                </p>
               </div>
-              <div className="flex items-baseline justify-between gap-6 py-5">
-                <dt className="text-base">Monthly</dt>
-                <dd className="numeral text-2xl">
-                  {PRICING.monthly}
-                  <span className="ml-1 text-base font-medium text-muted">
-                    /mo
-                  </span>
-                </dd>
-              </div>
-            </dl>
+            </div>
           </div>
+        </section>
 
-          <p className="reveal mt-10 max-w-[62ch] text-sm leading-relaxed text-muted">
-            Prices shown in USD. What you actually pay is set by your App Store
-            region and appears in the app before you confirm. Subscriptions renew
-            automatically until cancelled — the details are in the{" "}
-            <Link
-              href="/terms"
-              className="underline decoration-faint underline-offset-4 transition-colors hover:text-ink hover:decoration-signal"
-            >
-              Terms of Use
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
+        {/* ── FAQ corta (STE-152) ────────────────────────────────
+            Las 5 preguntas con `onHome` de `app/lib/faq.ts`, con la respuesta
+            corta. Son exactamente las del `FAQPage` de la home. Todas
+            visibles, sin acordeón. Las 8 completas están en `/faq`. */}
+        <section id="faq" className={`${WRAP} scroll-mt-24`}>
+          <div className="border-t border-night/70 pt-20 pb-24 md:pt-28 md:pb-32">
+            <h2 className={H2}>Questions, answered.</h2>
+            <div className="mt-12 grid gap-x-20 md:mt-14 md:grid-cols-2">
+              {faq.map(({ q, a }) => (
+                <div key={q} className="border-t border-night/70 py-6">
+                  <h3 className="poster text-[1.85rem] leading-[1.05]">{q}</h3>
+                  <p className="mt-2.5 max-w-[36rem] leading-relaxed text-umber">
+                    {a}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8">
+              <Link
+                href={FAQ_PAGE.path}
+                className="font-display text-lg font-bold underline decoration-2 underline-offset-[6px] transition-colors hover:decoration-signal"
+              >
+                All questions
+              </Link>
+            </p>
+          </div>
+        </section>
 
-      {/* ── FAQ (STE-152) ────────────────────────────────────────
-          Las mismas preguntas que el `FAQPage` del JSON-LD: salen de
-          `app/lib/faq.ts`. Todas visibles, sin acordeón, para que lo que lee
-          la persona y lo que lee el buscador sea lo mismo. */}
-      <section id="faq" className="scroll-mt-24 border-t border-faint/20">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-          <h2 className="reveal font-display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight font-extrabold tracking-[-0.03em]">
-            Questions, answered.
-          </h2>
-          <dl className="mt-14 grid gap-x-20 gap-y-12 md:grid-cols-2">
-            {FAQ.map(({ q, a }) => (
-              <div key={q} className="reveal">
-                <dt className="font-display text-lg font-extrabold tracking-[-0.02em] sm:text-xl">
-                  {q}
-                </dt>
-                <dd className="mt-3 max-w-[52ch] text-[0.975rem] leading-relaxed text-muted">
-                  {a}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ── Guías (STE-154) ──────────────────────────────────────
-          Links internos a las páginas por intención, así no quedan huérfanas
-          y el buscador las encuentra desde la home. */}
-      <section id="guides" className="scroll-mt-24 border-t border-faint/20">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-          <h2 className="reveal font-display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight font-extrabold tracking-[-0.03em]">
-            How Solund compares.
-          </h2>
-          <p className="reveal mt-6 max-w-[52ch] text-base leading-relaxed text-muted">
-            Honest guides, including the options that aren&rsquo;t Solund.
-          </p>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-faint/20 bg-faint/20 md:grid-cols-2">
-            {GUIDES.map((g) => (
-              <li key={g.slug} className="reveal bg-night">
-                <Link
-                  href={guidePath(g)}
-                  className="group block h-full px-6 py-7 transition-colors hover:bg-surface/40 sm:px-8"
-                >
-                  <span className="font-display text-lg font-extrabold tracking-[-0.02em] text-ink sm:text-xl">
-                    {g.linkLabel}
-                    <span
-                      aria-hidden="true"
-                      className="ml-2 inline-block text-signal transition-transform duration-200 ease-[var(--ease-out-swift)] group-hover:translate-x-1"
-                    >
-                      &rarr;
+        {/* ── Guías (STE-154) ────────────────────────────────────
+            Links internos a las páginas por intención, así no quedan
+            huérfanas y el buscador las encuentra desde la home. */}
+        <section id="guides" className={`${WRAP} scroll-mt-24`}>
+          <div className="border-t border-night/70 pt-20 pb-24 md:pt-28 md:pb-32">
+            <h2 className={H2}>How Solund compares.</h2>
+            <p className="mt-5 max-w-[36rem] text-lg leading-relaxed text-umber">
+              Honest guides, including the options that aren&rsquo;t Solund.
+            </p>
+            <ul className="mt-12 border-b border-night/70">
+              {GUIDES.map((g) => (
+                <li key={g.slug} className="border-t border-night/70">
+                  <Link
+                    href={guidePath(g)}
+                    className="group grid gap-x-12 gap-y-2 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] md:items-center md:py-7"
+                  >
+                    <span className="poster text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] underline decoration-2 underline-offset-[0.14em] transition-colors group-hover:decoration-signal">
+                      {g.linkLabel}
                     </span>
-                  </span>
-                  <span className="mt-2 block text-[0.975rem] leading-relaxed text-muted">
-                    {GUIDE_BLURBS[g.slug]}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+                    <span className="leading-relaxed text-umber">
+                      {GUIDE_BLURBS[g.slug]}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-      {/* ── Cierre: el unlock ────────────────────────────────────
-          La única superficie naranja full-bleed del sitio, igual que en la
-          app hay una sola pantalla así — la de la misión cumplida. El 30/30
-          cierra lo que el 18/30 de la captura de arriba dejó abierto. */}
-      <section className="unlock grain relative overflow-hidden text-onsignal">
-        <div className="relative z-10 mx-auto max-w-6xl px-6 py-32 text-center sm:px-10 sm:py-40">
-          {/* Decorativo: el sentido lo lleva el h2. Leído en voz alta, un
-              "treinta barra treinta" suelto no significa nada. */}
-          <p
-            className="reveal numeral text-[clamp(3.4rem,11vw,7rem)]"
-            aria-hidden="true"
-          >
-            30/30
-          </p>
-          <h2 className="reveal font-display mx-auto mt-6 max-w-[18ch] text-[clamp(1.9rem,4.6vw,3.2rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-balance">
+        {/* ── Cierre: el día ─────────────────────────────────────
+            El sol entero, por fin arriba. */}
+        <section className={`${WRAP} pt-8 pb-24 text-center md:pb-32`}>
+          <Sun className="mx-auto aspect-square w-[clamp(11rem,25vw,22.5rem)]" />
+          <h2 className="poster mx-auto mt-10 text-[clamp(4rem,12vw,11.5rem)] leading-[0.9] text-balance">
             Up. The day is yours.
           </h2>
-          <p className="reveal mx-auto mt-6 max-w-[40ch] text-base leading-relaxed text-onsignal/80 sm:text-lg">
-            Solund is on the App Store for iPhone. {PRICING.trialDays} days
-            free to see if your mornings change.
+          <p className="mx-auto mt-7 max-w-[32rem] text-lg leading-relaxed text-umber">
+            Solund is on the App Store for iPhone. {PRICING.trialDays} days free
+            to see if your mornings change.
           </p>
-          <a
-            href={SITE.appStoreUrl}
-            className="reveal mt-10 inline-flex items-center rounded-full bg-onsignal px-8 py-4 text-sm font-bold text-signal transition-transform duration-200 ease-[var(--ease-out-swift)] hover:scale-[1.03]"
-          >
-            Download on the App Store
-          </a>
-        </div>
-      </section>
+          <StoreButton href={SITE.appStoreUrl} className="mt-10" />
+        </section>
+      </div>
     </>
   );
 }
