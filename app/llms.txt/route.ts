@@ -1,4 +1,5 @@
 import { FACTS } from "@/app/lib/facts";
+import { FAQ, FAQ_PAGE } from "@/app/lib/faq";
 import { GUIDES, guideUrl } from "@/app/lib/guides";
 import { SITE } from "@/app/lib/site";
 
@@ -21,6 +22,7 @@ export function GET() {
     "## Pages",
     "",
     `- [Home](${SITE.url}/): what Solund does, how it works, price and FAQ`,
+    `- [${FAQ_PAGE.name}](${SITE.url}${FAQ_PAGE.path}): all ${FAQ.length} questions about Solund, with full answers`,
     ...GUIDES.map((g) => `- [${g.h1}](${guideUrl(g)}): ${g.description}`),
     "",
     "## Optional",

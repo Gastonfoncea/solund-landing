@@ -1,10 +1,11 @@
-import { FAQ } from "@/app/lib/faq";
+import { FAQ, FAQ_PAGE, homeFaq } from "@/app/lib/faq";
 import { type Guide, guideUrl } from "@/app/lib/guides";
 import { PRICING, SITE } from "@/app/lib/site";
 
 /**
  * STE-152: JSON-LD de la home (`SoftwareApplication`, `Organization`,
- * `FAQPage`; STE-154 suma `WebSite`) en un solo `@graph`.
+ * `FAQPage`; STE-154 suma `WebSite`) en un solo `@graph`. El `FAQPage` de la
+ * home es la FAQ corta que se ve en la home; las 8 largas van en `/faq`.
  *
  * - **Sin `aggregateRating`:** la app no tiene calificaciones que citar.
  * - **El trial va como componente de precio, no como oferta a $0.** Una oferta
@@ -108,14 +109,63 @@ export function homeJsonLd() {
           },
         ],
       },
+      /* La FAQ corta de la home: las mismas preguntas y respuestas que se
+         ven en la página (`homeFaq()`), no las 8 largas de `/faq`. */
+      faqPageNode(`${SITE.url}/#faq`, homeFaq()),
+    ],
+  };
+}
+
+/** Un `FAQPage` con las preguntas tal como se ven en la página. */
+function faqPageNode(
+  id: string,
+  faq: ReadonlyArray<{ q: string; a: string }>,
+  extra: Record<string, unknown> = {},
+) {
+  return {
+    "@type": "FAQPage",
+    "@id": id,
+    ...extra,
+    mainEntity: faq.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+}
+
+/**
+ * JSON-LD de `/faq`: el `FAQPage` con las 8 preguntas y sus respuestas largas
+ * (las que se ven), con `publisher` = la `Organization`, y el
+ * `BreadcrumbList` Home → FAQ. Mismo `@graph` que las guías.
+ */
+export function faqPageJsonLd() {
+  const url = `${SITE.url}${FAQ_PAGE.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(),
+      websiteNode(),
+      faqPageNode(`${url}#faq`, FAQ, {
+        url,
+        name: FAQ_PAGE.name,
+        inLanguage: "en-US",
+        isPartOf: { "@id": WEBSITE_ID },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        publisher: { "@id": ORG_ID },
+      }),
       {
-        "@type": "FAQPage",
-        "@id": `${SITE.url}/#faq`,
-        mainEntity: FAQ.map(({ q, a }) => ({
-          "@type": "Question",
-          name: q,
-          acceptedAnswer: { "@type": "Answer", text: a },
-        })),
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE.url}/`,
+          },
+          { "@type": "ListItem", position: 2, name: FAQ_PAGE.name, item: url },
+        ],
       },
     ],
   };
