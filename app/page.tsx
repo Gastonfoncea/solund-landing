@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { PhoneShot } from "@/app/components/phone-shot";
 import { StoreButton } from "@/app/components/store-button";
 import { Sun } from "@/app/components/sun";
 import { FACTS } from "@/app/lib/facts";
@@ -65,18 +65,20 @@ const GUIDE_BLURBS: Record<(typeof GUIDES)[number]["slug"], string> = {
     "A physical blocker you tap or an app you walk to unlock. Price and trade-offs.",
 };
 
-const NEVER = [
+/* Privacidad en tres frases. Sin "no trackers": TelemetryDeck recibe
+   eventos de uso (ver /privacy). */
+const PRIVATE = [
   {
-    title: "It never sees your screen.",
-    body: "Screen Time hands the app opaque tokens, not content. Solund knows an app is blocked. It has no idea what's inside it.",
+    title: "Never sees your screen.",
+    body: "It knows an app is blocked, not what’s inside it.",
   },
   {
     title: "Your history stays on your phone.",
-    body: "Alarms, streaks and your detailed history live in local storage on your device. No account, no sign-up.",
+    body: "No account, no sign-up.",
   },
   {
-    title: "No trackers, no ads.",
-    body: "No advertising ID, no data sold. RevenueCat processes your subscription; TelemetryDeck receives usage events, never the names of your blocked apps.",
+    title: "No ads. No data sold.",
+    body: "Ever.",
   },
 ];
 
@@ -92,8 +94,10 @@ export default function Home() {
 
       {/* ── Hero: la noche ───────────────────────────────────────
           En desktop, el sol del ícono sale enorme del borde inferior. En
-          mobile, el primer viewport muestra la prueba: el shield real, sin
-          marco (su fondo es el mismo #15100F de la página), con su sol. */}
+          mobile, el primer viewport muestra la prueba: el shield real en un
+          iPhone, que sale del mismo borde. En los dos casos el corte cae
+          justo sobre el borde de la primera banda (brasa, sin animación):
+          el horizonte. */}
       <section className="relative overflow-hidden bg-night">
         <div className={`${WRAP} pt-[5.5rem] text-center sm:pt-28 md:pt-36`}>
           <h1 className="poster mx-auto max-w-[11ch] text-[clamp(3.5rem,16vw,5.75rem)] leading-[0.92] text-cream text-balance md:max-w-[68.75rem] md:text-[clamp(5.5rem,10.3vw,9.25rem)] md:leading-[0.92]">
@@ -114,18 +118,19 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Mobile: el shield real, recortado entre el sol y el texto. */}
-        <div className="relative mx-auto mt-1 aspect-[390/304] w-full max-w-[26rem] overflow-hidden md:hidden">
-          <Image
-            src={shieldShot}
-            alt={SHIELD_ALT}
-            sizes="(min-width: 768px) 1px, 100vw"
-            className="absolute inset-x-0 top-0 h-auto w-full -translate-y-[27.5%]"
-          />
-        </div>
+        {/* Mobile: el shield real en un iPhone, cortado por el horizonte
+            debajo del texto de la pantalla (sol y mensaje enteros). */}
+        <PhoneShot
+          src={shieldShot}
+          alt={SHIELD_ALT}
+          sizes="(min-width: 768px) 1px, 280px"
+          className="mx-auto mt-10 aspect-[2/3] w-[min(17.5rem,72vw)] md:hidden"
+        />
 
-        {/* Desktop: medio sol, del tamaño del póster. Decorativo. */}
-        <div className="relative mx-auto mt-4 hidden aspect-[2/1] w-[min(65rem,100%)] overflow-hidden md:block">
+        {/* Desktop: el sol del póster, cortado apenas arriba del centro
+            (500 de 1040). Así los rayos horizontales quedan enteros debajo
+            del horizonte y no asoman medio rayo sobre el corte. Decorativo. */}
+        <div className="relative mx-auto mt-4 hidden aspect-[1040/500] w-[min(65rem,100%)] overflow-hidden md:block">
           <Sun className="absolute inset-x-0 top-0 aspect-square w-full" />
         </div>
       </section>
@@ -135,9 +140,10 @@ export default function Home() {
           de cada una sube sobre el de la anterior al scrollear (`.band`, en
           globals.css): es el único movimiento del sitio. */}
       <section id="how" aria-labelledby="how-title">
-        {/* 1 · Brasa: suena. Texto en `ink` (4.6:1 sobre brasa). */}
-        <div className="band bg-night text-ink">
-          <div className="band-light bg-ember" aria-hidden="true" />
+        {/* 1 · Brasa: suena. Texto en `ink` (4.6:1 sobre brasa). Esta banda
+            no sube: es el horizonte donde se corta el sol del hero, así que
+            su borde tiene que estar en su lugar desde el principio. */}
+        <div className="band bg-ember text-ink">
           <div
             className={`${WRAP} grid gap-x-12 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:py-44`}
           >
@@ -166,8 +172,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 2 · Naranja: se cierran. El shield real, recortado a media altura
-            y apoyado en el borde de la banda. En mobile ya se vio en el hero. */}
+        {/* 2 · Naranja: se cierran. El shield real, entero, en un iPhone.
+            En mobile ya se vio en el hero. */}
         <div className="band on-light bg-ember text-onsignal">
           <div className="band-light bg-signal" aria-hidden="true" />
           <div
@@ -181,14 +187,12 @@ export default function Home() {
                 you walk.
               </p>
             </div>
-            <div className="relative mt-40 hidden aspect-[440/700] w-[clamp(17rem,30vw,27.5rem)] overflow-hidden rounded-t-[2.75rem] md:block lg:mr-10">
-              <Image
-                src={shieldShot}
-                alt={SHIELD_ALT}
-                sizes="(min-width: 1467px) 440px, (min-width: 768px) 30vw, 1px"
-                className="absolute inset-x-0 top-0 h-auto w-full"
-              />
-            </div>
+            <PhoneShot
+              src={shieldShot}
+              alt={SHIELD_ALT}
+              sizes="(min-width: 768px) 320px, 1px"
+              className="hidden w-[clamp(15rem,21vw,20rem)] md:my-24 md:block md:self-center lg:mr-10"
+            />
           </div>
         </div>
 
@@ -263,62 +267,53 @@ export default function Home() {
       {/* El resto del día, en crema. */}
       <div className="on-light bg-cream text-night">
         {/* ── Confianza ──────────────────────────────────────────
-            Lo que Solund ve y lo que no, y una nota corta de quien la hace.
-            Sin foto: la nota va sola, firmada. */}
-        <section className={WRAP}>
+            Se lee en cinco segundos: un titular, tres frases y una nota de
+            una línea de quien la hace. El detalle está en /privacy. */}
+        <section id="trust" aria-labelledby="trust-title" className={WRAP}>
           <div className="border-t border-night/70 pt-20 pb-24 md:pt-28 md:pb-32">
-            <h2 className={`${H2} max-w-[15ch]`}>
-              An app that blocks apps should be the last one you trust.
+            <h2 id="trust-title" className={H2}>
+              Private by design.
             </h2>
-            <p className="mt-7 max-w-[36rem] text-lg leading-relaxed text-umber">
-              So here is exactly what Solund can and cannot see. The long
-              version is in the{" "}
-              <Link
-                href="/privacy"
-                className="text-night underline decoration-night/40 underline-offset-4 transition-colors hover:decoration-night"
-              >
-                Privacy Policy
-              </Link>
-              .
-            </p>
 
-            <ul className="mt-14 grid gap-10 md:grid-cols-3 md:gap-12">
-              {NEVER.map((item) => (
-                <li key={item.title}>
-                  <h3 className="poster text-[1.85rem] leading-[1.02]">
+            <ul className="mt-12 grid gap-8 md:mt-16 md:grid-cols-3 md:gap-12">
+              {PRIVATE.map((item) => (
+                <li key={item.title} className="border-t border-night/70 pt-6">
+                  <h3 className="poster text-[clamp(1.85rem,2.6vw,2.5rem)] leading-[1.02]">
                     {item.title}
                   </h3>
-                  <p className="mt-3 leading-relaxed text-umber">{item.body}</p>
+                  <p className="mt-2 text-[1.0625rem] leading-relaxed text-pretty text-umber">
+                    {item.body}
+                  </p>
                 </li>
               ))}
             </ul>
 
-            <figure className="mt-20 max-w-[52rem] md:mt-28">
-              <blockquote className="text-[clamp(1.3rem,2.2vw,1.85rem)] leading-snug font-medium">
-                <p>
-                  &ldquo;I built Solund because my phone was the first thing I
-                  touched every morning, and the first hour went with it.&rdquo;
-                </p>
-              </blockquote>
-              <figcaption className="mt-4 text-[0.95rem] text-umber">
-                {SITE.legalEntity}, who makes Solund
-              </figcaption>
-            </figure>
+            <div className="mt-16 flex flex-col gap-6 md:mt-24 md:flex-row md:items-baseline md:justify-between md:gap-12">
+              <figure className="text-[1.0625rem] leading-relaxed md:text-lg">
+                <blockquote className="inline font-medium">
+                  &ldquo;My phone was the first thing I touched every morning.
+                  So I built this.&rdquo;
+                </blockquote>{" "}
+                <figcaption className="inline text-umber">
+                  &mdash; {SITE.legalEntity}, who makes Solund
+                </figcaption>
+              </figure>
+              <Link
+                href="/privacy"
+                className="shrink-0 text-[0.95rem] text-umber underline decoration-night/40 underline-offset-4 transition-colors hover:text-night hover:decoration-night"
+              >
+                Privacy Policy
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* ── Precio ─────────────────────────────────────────── */}
         <section id="price" className={`${WRAP} scroll-mt-0`}>
           <div className="border-t border-night/70 pt-20 pb-24 md:pt-28 md:pb-32">
-            <div className="grid items-end gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:gap-12">
-              <h2 className="poster text-[clamp(5.25rem,24vw,12rem)] leading-[0.85] xl:text-[min(13.5vw,13rem)] xl:whitespace-nowrap">
-                {PRICING.trialDays} days free.
-              </h2>
-              <p className="max-w-[30rem] text-lg leading-relaxed text-umber xl:pb-3">
-                Long enough to find out whether your mornings actually change.
-                Cancel from the App Store before it ends and you pay nothing.
-              </p>
-            </div>
+            <h2 className="poster text-[clamp(5.25rem,24vw,12rem)] leading-[0.85] xl:text-[min(13.5vw,13rem)] xl:whitespace-nowrap">
+              {PRICING.trialDays} days free.
+            </h2>
 
             <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-12">
               <dl className="grid gap-10 md:col-span-2 md:grid-cols-2 md:gap-12">
@@ -340,23 +335,21 @@ export default function Home() {
                 </div>
               </dl>
 
-              <div className="border-t border-night/70 pt-6">
+              <div className="border-t border-night/70 pt-6 md:flex md:items-end md:border-t-0 md:pt-0">
                 <StoreButton href={SITE.appStoreUrl} />
-                <p className="mt-5 text-sm leading-relaxed text-umber">
-                  Prices shown in USD. What you actually pay is set by your App
-                  Store region and appears in the app before you confirm.
-                  Subscriptions renew automatically until cancelled. The details
-                  are in the{" "}
-                  <Link
-                    href="/terms"
-                    className="text-night underline decoration-night/40 underline-offset-4 transition-colors hover:decoration-night"
-                  >
-                    Terms of Use
-                  </Link>
-                  .
-                </p>
               </div>
             </div>
+
+            <p className="mt-10 text-sm leading-relaxed text-umber md:mt-12">
+              Prices in USD. Renews until cancelled; cancel anytime in the App
+              Store.{" "}
+              <Link
+                href="/terms"
+                className="text-night underline decoration-night/40 underline-offset-4 transition-colors hover:decoration-night"
+              >
+                Terms
+              </Link>
+            </p>
           </div>
         </section>
 

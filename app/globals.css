@@ -106,8 +106,10 @@
 
 /* ── El amanecer de la home ────────────────────────────────────────────
    El único momento de movimiento del sitio: al scrollear, el color de cada
-   banda sube desde abajo sobre el de la anterior (noche → brasa → naranja
-   → durazno → crema), como el `MissionDawn` de la app pero en planos.
+   banda sube desde abajo sobre el de la anterior (brasa → naranja →
+   durazno → crema), como el `MissionDawn` de la app pero en planos. La
+   primera banda (brasa) no sube: es el horizonte donde se corta el sol del
+   hero, y si subiera dejaría una franja de noche entre el sol y la brasa.
 
    Es aditivo a propósito: la banda (`.band`) ya tiene su color final en la
    capa de luz (`.band-light`), así que sin soporte de `animation-timeline`,
