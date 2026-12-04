@@ -1,9 +1,10 @@
 import { FAQ } from "@/app/lib/faq";
+import { type Guide, guideUrl } from "@/app/lib/guides";
 import { PRICING, SITE } from "@/app/lib/site";
 
 /**
  * STE-152: JSON-LD de la home (`SoftwareApplication`, `Organization`,
- * `FAQPage`) en un solo `@graph`.
+ * `FAQPage`; STE-154 suma `WebSite`) en un solo `@graph`.
  *
  * - **Sin `aggregateRating`:** la app no tiene calificaciones que citar.
  * - **El trial va como componente de precio, no como oferta a $0.** Una oferta
@@ -16,20 +17,41 @@ const price = (s: string) => s.replace("$", "");
 
 const ORG_ID = `${SITE.url}/#organization`;
 const APP_ID = `${SITE.url}/#app`;
+const WEBSITE_ID = `${SITE.url}/#website`;
+
+/** El mismo nodo `Organization` (mismo `@id`) en la home y en cada guía: así
+ *  `author`/`publisher` de las guías resuelven aunque el buscador lea una sola
+ *  página. */
+function organizationNode() {
+  return {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    logo: `${SITE.url}/apple-icon`,
+    email: SITE.supportEmail,
+    sameAs: [SITE.appStoreListingUrl, SITE.instagramUrl],
+  };
+}
+
+/** STE-154: el sitio como entidad. Sin `SearchAction`: no hay buscador. */
+function websiteNode() {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    inLanguage: "en-US",
+    publisher: { "@id": ORG_ID },
+  };
+}
 
 export function homeJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": ORG_ID,
-        name: SITE.name,
-        url: `${SITE.url}/`,
-        logo: `${SITE.url}/apple-icon`,
-        email: SITE.supportEmail,
-        sameAs: [SITE.appStoreListingUrl, SITE.instagramUrl],
-      },
+      organizationNode(),
+      websiteNode(),
       {
         "@type": "SoftwareApplication",
         "@id": APP_ID,
@@ -97,6 +119,74 @@ export function homeJsonLd() {
       },
     ],
   };
+}
+
+/**
+ * STE-154: JSON-LD de una guía en un `@graph`: `WebPage` + `Article` (con
+ * fechas y autor/publisher = la `Organization`), `BreadcrumbList` (Home → la
+ * guía) y, si la página tiene FAQ visible, `FAQPage` con las mismas preguntas.
+ */
+export function guideJsonLd(
+  guide: Guide,
+  faq: ReadonlyArray<{ q: string; a: string }>,
+) {
+  const url = guideUrl(guide);
+  const graph: Record<string, unknown>[] = [
+    organizationNode(),
+    websiteNode(),
+    {
+      "@type": "WebPage",
+      "@id": url,
+      url,
+      name: guide.title,
+      description: guide.description,
+      inLanguage: "en-US",
+      isPartOf: { "@id": WEBSITE_ID },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      datePublished: guide.datePublished,
+      dateModified: guide.dateModified,
+    },
+    {
+      "@type": "Article",
+      "@id": `${url}#article`,
+      headline: guide.h1,
+      description: guide.description,
+      inLanguage: "en-US",
+      mainEntityOfPage: { "@id": url },
+      datePublished: guide.datePublished,
+      dateModified: guide.dateModified,
+      author: { "@id": ORG_ID },
+      publisher: { "@id": ORG_ID },
+      image: `${SITE.url}/opengraph-image`,
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE.url}/`,
+        },
+        { "@type": "ListItem", position: 2, name: guide.h1, item: url },
+      ],
+    },
+  ];
+
+  if (faq.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: faq.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
 }
 
 /** Serializa para un `<script>`: escapa `<` como pide la guía de JSON-LD de
