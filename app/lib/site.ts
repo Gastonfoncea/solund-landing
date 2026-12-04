@@ -37,6 +37,13 @@ export const SITE = {
   legalUpdated: "November 11, 2026",
 } as const;
 
+/** STE-154: link al App Store con un `ct` propio, para que App Store Connect
+ *  atribuya las descargas de cada página por separado (`web-bed`,
+ *  `web-opal`…). Mismo formato que `SITE.appStoreUrl`. */
+export function appStoreUrlFor(ct: string) {
+  return `https://apps.apple.com/app/apple-store/id${SITE.appStoreId}?pt=126821892&ct=${encodeURIComponent(ct)}&mt=8`;
+}
+
 /** Precios de referencia, en USD. El precio real lo define el storefront. */
 export const PRICING = {
   trialDays: 7,

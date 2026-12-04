@@ -12,20 +12,27 @@ sitio es un bloqueante de lanzamiento, no un extra de marketing.
 ## Stack
 
 Next.js 16 (App Router, Turbopack) · React 19 · Tailwind CSS 4 · TypeScript.
-Las tres rutas son estáticas — no hay backend ni base de datos.
+Todas las rutas son estáticas — no hay backend ni base de datos.
 
 | Ruta | Qué es |
 | --- | --- |
 | `/` | Landing |
 | `/privacy` | Privacy Policy |
 | `/terms` | Terms of Use |
+| `/how-to-stop-scrolling-in-bed`, `/best-app-blockers-for-mornings`, `/solund-vs-opal`, `/solund-vs-brick` | Guías por intención (STE-154). Registro en `app/lib/guides.ts`, plantilla en `app/components/guide-page.tsx` |
+| `/llms.txt` | Resumen para agentes; sale de `app/lib/facts.ts` y del registro de guías |
+
+Los hechos de "Solund at a glance" (home) y de `/llms.txt` salen de
+`app/lib/facts.ts`. Lo que las guías dicen de otras apps tiene fuente y fecha
+en el PR de STE-154: al tocar un dato, actualizar `dateModified` en
+`app/lib/guides.ts`.
 
 ## Desarrollo
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # prerenderiza las 3 rutas
+npm run build   # prerenderiza todas las rutas
 ```
 
 ## Antes de publicar
