@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone } from "@/app/components/phone";
+import { FACTS } from "@/app/lib/facts";
 import { FAQ } from "@/app/lib/faq";
+import { GUIDES, guidePath } from "@/app/lib/guides";
 import { PRICING, SITE } from "@/app/lib/site";
 import { homeJsonLd, serializeJsonLd } from "@/app/lib/structured-data";
 
@@ -43,6 +45,18 @@ const STEPS = [
     body: "Thirty steps — about as far as the kitchen. The wall comes down and stays down. That's the whole trade.",
   },
 ];
+
+/* STE-154: qué pregunta contesta cada guía, para la sección de links. */
+const GUIDE_BLURBS: Record<(typeof GUIDES)[number]["slug"], string> = {
+  "how-to-stop-scrolling-in-bed":
+    "Six things that help, most of them free, and where an app fits.",
+  "best-app-blockers-for-mornings":
+    "Solund, Social Limits, MornDash, Brick, Opal, one sec and Screen Time, compared honestly.",
+  "solund-vs-opal":
+    "A full screen time app or an alarm that locks your apps. Which one you need.",
+  "solund-vs-brick":
+    "A physical blocker you tap or an app you walk to unlock. Price and trade-offs.",
+};
 
 const NEVER = [
   {
@@ -186,6 +200,59 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Solund at a glance (STE-154) ─────────────────────────
+          Los hechos en frases cortas y citables: lo que una persona escanea
+          para decidir y lo que un agente puede citar textual. Salen de
+          `app/lib/facts.ts`, la misma fuente que `/llms.txt`. */}
+      <section
+        id="at-a-glance"
+        className="scroll-mt-24 border-t border-faint/20"
+      >
+        <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
+            <div className="reveal">
+              <h2 className="font-display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight font-extrabold tracking-[-0.03em]">
+                Solund at a glance.
+              </h2>
+              <p className="mt-6 max-w-[36ch] text-base leading-relaxed text-muted">
+                Everything you need to decide, in one place.
+              </p>
+              <a
+                href={SITE.appStoreUrl}
+                className="mt-9 inline-flex items-center rounded-full bg-signal px-7 py-3.5 text-sm font-bold text-onsignal transition-transform duration-200 ease-[var(--ease-out-swift)] hover:scale-[1.03]"
+              >
+                Download on the App Store
+              </a>
+            </div>
+
+            <dl className="reveal divide-y divide-faint/20 border-y border-faint/20">
+              {FACTS.map(({ label, value }) => (
+                <div
+                  key={label}
+                  className="grid gap-1.5 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6"
+                >
+                  <dt className="text-sm font-bold text-ink">{label}</dt>
+                  <dd className="text-[0.975rem] leading-relaxed text-muted">
+                    {value}
+                  </dd>
+                </div>
+              ))}
+              <div className="grid gap-1.5 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+                <dt className="text-sm font-bold text-ink">App Store</dt>
+                <dd className="text-[0.975rem] leading-relaxed text-muted">
+                  <a
+                    href={SITE.appStoreUrl}
+                    className="text-ink underline decoration-faint underline-offset-4 transition-colors hover:decoration-signal"
+                  >
+                    Solund on the App Store
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
       {/* ── Lo que no hace ───────────────────────────────────── */}
       <section className="border-t border-faint/20 bg-surface/30">
         <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
@@ -303,6 +370,43 @@ export default function Home() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* ── Guías (STE-154) ──────────────────────────────────────
+          Links internos a las páginas por intención, así no quedan huérfanas
+          y el buscador las encuentra desde la home. */}
+      <section id="guides" className="scroll-mt-24 border-t border-faint/20">
+        <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
+          <h2 className="reveal font-display text-[clamp(1.7rem,3.4vw,2.6rem)] leading-tight font-extrabold tracking-[-0.03em]">
+            How Solund compares.
+          </h2>
+          <p className="reveal mt-6 max-w-[52ch] text-base leading-relaxed text-muted">
+            Honest guides, including the options that aren&rsquo;t Solund.
+          </p>
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-faint/20 bg-faint/20 md:grid-cols-2">
+            {GUIDES.map((g) => (
+              <li key={g.slug} className="reveal bg-night">
+                <Link
+                  href={guidePath(g)}
+                  className="group block h-full px-6 py-7 transition-colors hover:bg-surface/40 sm:px-8"
+                >
+                  <span className="font-display text-lg font-extrabold tracking-[-0.02em] text-ink sm:text-xl">
+                    {g.linkLabel}
+                    <span
+                      aria-hidden="true"
+                      className="ml-2 inline-block text-signal transition-transform duration-200 ease-[var(--ease-out-swift)] group-hover:translate-x-1"
+                    >
+                      &rarr;
+                    </span>
+                  </span>
+                  <span className="mt-2 block text-[0.975rem] leading-relaxed text-muted">
+                    {GUIDE_BLURBS[g.slug]}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
