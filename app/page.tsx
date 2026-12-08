@@ -267,8 +267,8 @@ export default function Home() {
       {/* El resto del día, en crema. */}
       <div className="on-light bg-cream text-night">
         {/* ── Confianza ──────────────────────────────────────────
-            Se lee en cinco segundos: un titular, tres frases y una nota de
-            una línea de quien la hace. El detalle está en /privacy. */}
+            Se lee en cinco segundos: un titular y tres frases. El detalle
+            está en /privacy. */}
         <section id="trust" aria-labelledby="trust-title" className={WRAP}>
           <div className="border-t border-night/70 pt-20 pb-24 md:pt-28 md:pb-32">
             <h2 id="trust-title" className={H2}>
@@ -288,23 +288,12 @@ export default function Home() {
               ))}
             </ul>
 
-            <div className="mt-16 flex flex-col gap-6 md:mt-24 md:flex-row md:items-baseline md:justify-between md:gap-12">
-              <figure className="text-[1.0625rem] leading-relaxed md:text-lg">
-                <blockquote className="inline font-medium">
-                  &ldquo;My phone was the first thing I touched every morning.
-                  So I built this.&rdquo;
-                </blockquote>{" "}
-                <figcaption className="inline text-umber">
-                  &mdash; {SITE.legalEntity}, who makes Solund
-                </figcaption>
-              </figure>
-              <Link
-                href="/privacy"
-                className="shrink-0 text-[0.95rem] text-umber underline decoration-night/40 underline-offset-4 transition-colors hover:text-night hover:decoration-night"
-              >
-                Privacy Policy
-              </Link>
-            </div>
+            <Link
+              href="/privacy"
+              className="mt-16 inline-block text-[0.95rem] text-umber underline decoration-night/40 underline-offset-4 transition-colors hover:text-night hover:decoration-night md:mt-24"
+            >
+              Privacy Policy
+            </Link>
           </div>
         </section>
 
@@ -417,10 +406,15 @@ export default function Home() {
           <h2 className="poster mx-auto mt-10 text-[clamp(4rem,12vw,11.5rem)] leading-[0.9] text-balance">
             Up. The day is yours.
           </h2>
-          <p className="mx-auto mt-7 max-w-[32rem] text-lg leading-relaxed text-umber">
-            Solund is on the App Store for iPhone. {PRICING.trialDays} days free
-            to see if your mornings change.
-          </p>
+          <figure className="mx-auto mt-7 max-w-[32rem] text-lg leading-relaxed">
+            <blockquote>
+              &ldquo;My phone was the first thing I touched every morning. So I
+              built this.&rdquo;
+            </blockquote>
+            <figcaption className="mt-2 text-umber">
+              &mdash; {SITE.legalEntity}, who makes Solund
+            </figcaption>
+          </figure>
           <StoreButton href={SITE.appStoreUrl} className="mt-10" />
         </section>
       </div>
