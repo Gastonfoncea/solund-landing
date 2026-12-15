@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StoreButton } from "@/app/components/store-button";
 import { FAQ, FAQ_PAGE } from "@/app/lib/faq";
+import { SHARE_IMAGE } from "@/app/lib/guides";
 import { PRICING, SITE, appStoreUrlFor } from "@/app/lib/site";
 import { faqPageJsonLd, serializeJsonLd } from "@/app/lib/structured-data";
 
@@ -23,11 +24,15 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: FAQ_PAGE.path,
+    /* SEO 15/12: al redefinir `openGraph`, `/faq` perdía la imagen para
+       compartir (no salían `og:image` ni `twitter:image`). */
+    images: [{ url: "/opengraph-image", ...SHARE_IMAGE }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
+    images: [{ url: "/twitter-image", ...SHARE_IMAGE }],
   },
 };
 
