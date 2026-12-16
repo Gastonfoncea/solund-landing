@@ -45,8 +45,8 @@ export default function Terms() {
         <p>
           Solund depends on iOS scheduling, system permissions, battery state and
           your device being powered on and functioning. Alarms can fail to fire
-          for reasons entirely outside our control — a discharged battery, a
-          revoked permission, an operating system update, a device fault.
+          for reasons entirely outside our control, such as a discharged battery, a
+          revoked permission, an operating system update or a device fault.
         </p>
         <p>
           If missing a wake-up would have serious consequences, use an
@@ -84,7 +84,7 @@ export default function Terms() {
         <p>
           Step counting comes from your iPhone&rsquo;s motion sensors and is
           approximate. The app declines to credit movement it reads as
-          implausible — for example, shaking the device — which means legitimate
+          implausible (for example, shaking the device), which means legitimate
           movement is occasionally not credited either. Walking normally always
           completes the mission.
         </p>
@@ -93,8 +93,8 @@ export default function Terms() {
       <Section title="Subscriptions and billing">
         <p>
           Solund is sold as an auto-renewing subscription through the App Store.
-          At the time of writing, the plans are {PRICING.annual} per year — with
-          a {PRICING.trialDays}-day free trial for new subscribers — and{" "}
+          At the time of writing, the plans are {PRICING.annual} per year (with
+          a {PRICING.trialDays}-day free trial for new subscribers) and{" "}
           {PRICING.monthly} per month. Prices vary by App Store region and the
           exact amount is shown to you in the app before you confirm.
         </p>

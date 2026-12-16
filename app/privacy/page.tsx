@@ -77,7 +77,7 @@ export default function Privacy() {
         </p>
         <List
           items={[
-            "When you pick apps to block, Apple gives Solund opaque tokens — not names, not bundle identifiers, not usage data. The app has no way to convert a token back into an app identity.",
+            "When you pick apps to block, Apple gives Solund opaque tokens: not names, not bundle identifiers, not usage data. The app has no way to convert a token back into an app identity.",
             "Solund cannot read notifications, messages, screen contents, browsing history, or how long you spend in any app.",
             "The selection never leaves your device and is not readable by us.",
             "Phone and Messages cannot be blocked. Emergency calls are never affected.",
@@ -88,7 +88,7 @@ export default function Privacy() {
       <Section title="Subscriptions">
         <p>
           Purchases are processed by Apple through the App Store. We never see
-          your payment details — Apple does not share them with developers.
+          your payment details. Apple does not share them with developers.
         </p>
         <p>
           To manage subscription status across your devices, Solund uses{" "}
@@ -154,7 +154,7 @@ export default function Privacy() {
       <Section title="Notifications">
         <p>
           Reminders are off by default and only turn on if you enable them. When
-          enabled, notifications are scheduled locally on your device — nothing
+          enabled, notifications are scheduled locally on your device, and nothing
           is sent from a server. When you open Solund by tapping a notification,
           we record the kind of reminder opened, not its text. We do not receive
           proof that a notification was displayed. You can turn reminders off in

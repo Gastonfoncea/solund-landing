@@ -460,7 +460,7 @@ export default function Home() {
               built this.&rdquo;
             </blockquote>
             <figcaption className="mt-2 text-umber">
-              &mdash; {SITE.legalEntity}, who makes Solund
+              {SITE.legalEntity}, who makes Solund
             </figcaption>
           </figure>
           <StoreButton href={SITE.appStoreUrl} className="mt-10" />
