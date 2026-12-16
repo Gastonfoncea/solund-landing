@@ -65,6 +65,23 @@ const GUIDE_BLURBS: Record<(typeof GUIDES)[number]["slug"], string> = {
     "A physical blocker you tap or an app you walk to unlock. Price and trade-offs.",
 };
 
+/* Los tres niveles de una sesión de foco (verificados contra
+   `FocusSession.swift`). */
+const FOCUS_LEVELS = [
+  {
+    title: "Flexible",
+    body: "Yes, whenever. You can pause after one minute.",
+  },
+  {
+    title: "Committed",
+    body: "Yes, but make it cost. 3 breaks a week, and each one waits longer.",
+  },
+  {
+    title: "Locked In",
+    body: "No. That’s the point. No breaks, and one emergency pass a month.",
+  },
+];
+
 /* Privacidad en tres frases. Sin "no trackers": TelemetryDeck recibe
    eventos de uso (ver /privacy). */
 const PRIVATE = [
@@ -105,9 +122,9 @@ export default function Home() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-[22rem] text-base leading-normal text-ink sm:max-w-[37.5rem] md:mt-7 md:text-xl md:leading-[1.5]">
-            Solund keeps Instagram, TikTok and other distracting apps locked
-            every morning until you get out of bed and walk. Your alarm turns
-            off normally.
+            Solund blocks Instagram, TikTok and other social media apps every
+            morning until you get out of bed and walk. Your alarm turns off
+            normally.
           </p>
 
           <div className="mt-5 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-center sm:gap-5 md:mt-7">
@@ -217,6 +234,37 @@ export default function Home() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── Sesiones de foco ─────────────────────────────────────
+          Sigue a las tres bandas: lo mismo del día, para el resto del día.
+          Los tres niveles salen de `FocusSession.swift` (solund-app). */}
+      <section
+        id="focus"
+        aria-labelledby="focus-title"
+        className="on-light bg-peach text-night"
+      >
+        <div className={`${WRAP} py-16 md:py-32`}>
+          <h2 id="focus-title" className={H2}>
+            It works during the day too.
+          </h2>
+          <p className="mt-5 max-w-[36rem] text-lg leading-relaxed text-umber">
+            Start a focus session, pick the apps and the time, and answer one
+            question: can you leave early?
+          </p>
+          <ul className="mt-12 grid gap-8 md:mt-16 md:grid-cols-3 md:gap-12">
+            {FOCUS_LEVELS.map((level) => (
+              <li key={level.title} className="border-t border-night/70 pt-6">
+                <h3 className="poster text-[clamp(1.85rem,2.6vw,2.5rem)] leading-[1.02]">
+                  {level.title}
+                </h3>
+                <p className="mt-2 text-[1.0625rem] leading-relaxed text-pretty text-umber">
+                  {level.body}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -412,7 +460,7 @@ export default function Home() {
               built this.&rdquo;
             </blockquote>
             <figcaption className="mt-2 text-umber">
-              &mdash; {SITE.legalEntity}, who makes Solund
+              {SITE.legalEntity}, who makes Solund
             </figcaption>
           </figure>
           <StoreButton href={SITE.appStoreUrl} className="mt-10" />

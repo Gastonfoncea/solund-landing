@@ -5,7 +5,7 @@ import { PRICING } from "@/app/lib/site";
  * `FAQPage` del JSON-LD: Google pide que las respuestas marcadas sean las
  * mismas que ve la persona, así que no se escriben dos veces.
  *
- * - `/faq` muestra las 8 preguntas con la respuesta larga (`a`).
+ * - `/faq` muestra todas las preguntas con la respuesta larga (`a`).
  * - La home muestra solo las que tienen `onHome`, en el orden de este array,
  *   con la respuesta corta (`short`, 1–2 líneas). Si la larga ya es corta, no
  *   lleva `short` y la home usa `a`: el texto no se duplica.
@@ -28,6 +28,8 @@ import { PRICING } from "@/app/lib/site";
 export const FAQ_PAGE = {
   path: "/faq",
   name: "Solund FAQ",
+  /** Parámetro de campaña del link al App Store de `/faq`. */
+  ct: "web-faq",
 } as const;
 
 export type FaqItem = {
@@ -50,8 +52,13 @@ export const FAQ: ReadonlyArray<FaqItem> = [
     a: "Yes. The alarm has regular Stop and Snooze buttons, and you turn it off like any other alarm. What stays locked are the apps you chose, not the alarm.",
   },
   {
+    q: "Can I block apps during the day, not just in the morning?",
+    a: "Yes. Start a focus session, choose the apps and how long, and decide how hard it is to leave early: Flexible lets you pause after a minute, Committed gives you 3 breaks a week, and Locked In gives you one emergency pass a month.",
+    onHome: true,
+  },
+  {
     q: "Can I skip it?",
-    a: "Only in a real emergency — walking is meant to be the easier way out. Settings has an emergency unlock: keep the screen open for 20 seconds and you get 15 minutes, then the block comes back. And if you never walk, the apps unlock on their own four hours after the alarm.",
+    a: "Only in a real emergency. Walking is meant to be the easier way out. Settings has an emergency unlock: keep the screen open for 20 seconds and you get 15 minutes, then the block comes back. And if you never walk, the apps unlock on their own four hours after the alarm.",
     short:
       "Only in an emergency: Settings has a 20-second emergency unlock that gives you 15 minutes. If you never walk, apps unlock 4 hours after the alarm.",
     onHome: true,
