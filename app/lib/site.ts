@@ -9,9 +9,9 @@ export const SITE = {
   name: "Solund",
   tagline: "Mornings aren't for scrolling.",
   /** STE-152: el `<title>` de la home. Nombra la categoría ("app blocker"). */
-  title: "Solund: The App Blocker That Gets You Out of Bed",
+  title: "Solund: App Blocker for iPhone That Gets You Out of Bed",
   description:
-    "Solund keeps Instagram, TikTok and other distracting apps locked every morning until you get out of bed and walk. Your alarm turns off normally. 7 days free.",
+    "Solund blocks Instagram, TikTok and other social media apps every morning until you get out of bed and walk. Focus sessions lock them during the day. 7 days free.",
   /** STE-152: la URL canónica es `www`. Vercel redirige `solund.app` → `www`
    *  con un 308, así que canonical, `og:url` y sitemap apuntan acá. */
   url: "https://www.solund.app",

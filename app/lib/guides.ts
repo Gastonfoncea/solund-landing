@@ -33,7 +33,7 @@ export type Guide = {
 export const GUIDES = [
   {
     slug: "how-to-stop-scrolling-in-bed",
-    title: "How to Stop Scrolling in Bed: 6 Things That Actually Help",
+    title: "How to Stop Scrolling in Bed: 6 Things That Help",
     h1: "How to stop scrolling in bed",
     description:
       "Practical ways to stop scrolling in bed in the morning: charge your phone outside the bedroom, use a separate alarm, set Screen Time Downtime, or use an app blocker.",
@@ -44,7 +44,7 @@ export const GUIDES = [
   },
   {
     slug: "best-app-blockers-for-mornings",
-    title: "Best App Blockers for Mornings (2026): An Honest List",
+    title: "Best App Blockers for Mornings in 2026",
     h1: "The best app blockers for mornings",
     description:
       "An honest comparison of app blockers for your mornings: Solund, Social Limits, MornDash, Brick, Opal, one sec and Apple’s Screen Time. How each one starts, unlocks and what it costs.",

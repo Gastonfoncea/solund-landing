@@ -96,7 +96,7 @@ export default function FaqPage() {
           </div>
 
           <div className="mt-16 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 md:mt-20">
-            <StoreButton href={appStoreUrlFor("web-faq")} />
+            <StoreButton href={appStoreUrlFor(FAQ_PAGE.ct)} />
             <p className="text-[0.95rem] text-umber">
               iPhone only. {PRICING.trialDays} days free, then {PRICING.annual}{" "}
               a year.

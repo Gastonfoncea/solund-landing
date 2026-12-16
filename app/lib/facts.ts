@@ -22,7 +22,7 @@ export const FACTS: ReadonlyArray<{ label: string; value: string }> = [
   {
     label: "What it is",
     value:
-      "An app blocker for iPhone. When your alarm rings, it locks the apps you choose, like Instagram or TikTok, until you get out of bed and walk 15, 30 or 50 steps.",
+      "An app blocker for iPhone. When your alarm rings, it locks the social media apps you choose, like Instagram or TikTok, until you get out of bed and walk 15, 30 or 50 steps. During the day, focus sessions block them for as long as you set.",
   },
   {
     label: "Who it’s for",

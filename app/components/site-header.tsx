@@ -1,7 +1,14 @@
 import Link from "next/link";
+import { HeaderCta } from "@/app/components/header-cta";
 import { Wordmark } from "@/app/components/wordmark";
 import { FAQ_PAGE } from "@/app/lib/faq";
-import { SITE } from "@/app/lib/site";
+import { GUIDES, guidePath } from "@/app/lib/guides";
+
+/* El `ct` de cada página con link propio al App Store, de su misma fuente. */
+const CT_BY_PATH: Record<string, string> = {
+  [FAQ_PAGE.path]: FAQ_PAGE.ct,
+  ...Object.fromEntries(GUIDES.map((g) => [guidePath(g), g.ct])),
+};
 
 /* Va encima del primer bloque de cada página, que siempre es de noche (el
    hero de la home, la cabecera de `/faq`, guías y legales). En mobile quedan
@@ -36,12 +43,7 @@ export function SiteHeader() {
           >
             FAQ
           </Link>
-          <a
-            href={SITE.appStoreUrl}
-            className="rounded-[0.6rem] bg-signal px-4 py-2.5 text-sm font-bold text-onsignal transition-colors hover:bg-flare"
-          >
-            Get the app
-          </a>
+          <HeaderCta ctByPath={CT_BY_PATH} />
         </nav>
       </div>
     </header>
