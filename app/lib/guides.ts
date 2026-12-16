@@ -26,6 +26,9 @@ export type Guide = {
   /** Texto corto para listas de links (home, otras guías, llms.txt). */
   linkLabel: string;
   ct: string;
+  /** Quién firma la guía en el "Written by". Sin esto, la firma es del
+   *  equipo. Las guías en primera persona van con el nombre de Gastón. */
+  author?: string;
   datePublished: string;
   dateModified: string;
 };
@@ -74,6 +77,30 @@ export const GUIDES = [
     ct: "web-brick",
     datePublished: "2026-12-04",
     dateModified: "2026-12-04",
+  },
+  {
+    slug: "how-to-block-apps-on-iphone",
+    title: "How to Block Apps on iPhone (Free and Paid Ways)",
+    h1: "How to block apps on iPhone",
+    description:
+      "Block Instagram, TikTok or any app on iPhone for free with Screen Time, step by step for iOS 27 and iOS 26. Plus why limits stop working and when an app blocker helps.",
+    linkLabel: "How to block apps on iPhone",
+    ct: "web-block-iphone",
+    author: "Gastón Foncea",
+    datePublished: "2026-12-16",
+    dateModified: "2026-12-16",
+  },
+  {
+    slug: "how-to-stop-doomscrolling",
+    title: "How to Stop Doomscrolling: What Actually Works",
+    h1: "How to stop doomscrolling",
+    description:
+      "Why doomscrolling is so hard to stop and what helps, with the research behind it: limits set in advance, a pause before the app, grayscale, batched notifications and more.",
+    linkLabel: "How to stop doomscrolling",
+    ct: "web-doomscroll",
+    author: "Gastón Foncea",
+    datePublished: "2026-12-16",
+    dateModified: "2026-12-16",
   },
 ] as const satisfies ReadonlyArray<Guide>;
 
