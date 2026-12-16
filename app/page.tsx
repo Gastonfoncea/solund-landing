@@ -63,6 +63,10 @@ const GUIDE_BLURBS: Record<(typeof GUIDES)[number]["slug"], string> = {
     "A full screen time app or an alarm that locks your apps. Which one you need.",
   "solund-vs-brick":
     "A physical blocker you tap or an app you walk to unlock. Price and trade-offs.",
+  "how-to-block-apps-on-iphone":
+    "Screen Time steps for iOS 27 and iOS 26, free, and why limits stop working.",
+  "how-to-stop-doomscrolling":
+    "What helps, with the research behind it, and what each step can and can't do.",
 };
 
 /* Los tres niveles de una sesión de foco (verificados contra
