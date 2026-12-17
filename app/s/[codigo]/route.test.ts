@@ -60,6 +60,14 @@ describe("/s/[codigo]", () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ codigo: "bio", origen: "bio" });
   });
 
+  it("download: 302 con ig-bio y registra codigo download, origen bio", async () => {
+    const res = await GET(req("/s/download", IPHONE), ctx("download"));
+    expect(res.status).toBe(302);
+    expect(res.headers.get("location")).toContain("ct=ig-bio");
+    await correrPendientes();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ codigo: "download", origen: "bio" });
+  });
+
   it("dos toques del mismo usuario el mismo día dan el mismo hash", async () => {
     await GET(req("/s/steps?u=maria", IPHONE), ctx("steps"));
     await GET(req("/s/steps?u=MARIA", "otro UA iPhone"), ctx("steps"));
