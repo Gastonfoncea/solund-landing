@@ -24,6 +24,8 @@ type Codigo = { origen: Origen; ct: string };
 const CODIGOS: Record<string, Codigo> = {
   steps: { origen: "dm", ct: "ig-dm" },
   bio: { origen: "bio", ct: "ig-bio" },
+  // solund.app/download (bio de Instagram): mismo ct que bio para no cortar la serie de ASC.
+  download: { origen: "bio", ct: "ig-bio" },
 };
 
 export function resolverCodigo(codigo: string): Codigo | null {
