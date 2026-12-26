@@ -91,7 +91,10 @@ export function GuidePage({
           <time dateTime={guide.dateModified}>
             {formatDate(guide.dateModified)}
           </time>{" "}
-          · Written by the team that makes {SITE.name}
+          ·{" "}
+          {guide.author
+            ? `Written by ${guide.author}, who makes ${SITE.name}`
+            : `Written by the team that makes ${SITE.name}`}
         </p>
       </header>
 
