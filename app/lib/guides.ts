@@ -103,8 +103,9 @@ export function formatDate(iso: string) {
 
 /** La imagen para compartir del sitio (`app/opengraph-image.tsx` y
  *  `twitter-image.tsx`). En una ruta hija que redefine `openGraph`, Next deja
- *  de heredar la imagen del segmento raíz, así que se declara explícita. */
-const SHARE_IMAGE = {
+ *  de heredar la imagen del segmento raíz, así que se declara explícita
+ *  (guías y `/faq`). */
+export const SHARE_IMAGE = {
   width: 1200,
   height: 630,
   alt: "Solund: the app blocker that gets you out of bed. Walk to unlock your apps.",

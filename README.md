@@ -22,6 +22,8 @@ Todas las rutas son estáticas — no hay backend ni base de datos.
 | `/terms` | Terms of Use |
 | `/how-to-stop-scrolling-in-bed`, `/best-app-blockers-for-mornings`, `/solund-vs-opal`, `/solund-vs-brick` | Guías por intención (STE-154). Registro en `app/lib/guides.ts`, plantilla en `app/components/guide-page.tsx` |
 | `/llms.txt` | Resumen para agentes; sale de `app/lib/facts.ts` y del registro de guías |
+| `/<clave>.txt` | Clave de IndexNow (`public/`). `.github/workflows/indexnow.yml` corre `scripts/indexnow.mjs` después de cada deploy de producción y le avisa a Bing qué URLs del sitemap hay |
+| 404 | `app/not-found.tsx`: no se indexa y linkea a la home, la FAQ y las guías |
 
 Los hechos de "Solund at a glance" (home) y de `/llms.txt` salen de
 `app/lib/facts.ts`. Lo que las guías dicen de otras apps tiene fuente y fecha
