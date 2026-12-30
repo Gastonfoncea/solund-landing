@@ -1,0 +1,449 @@
+/* AREA: blanco, #0B0D12, grises y Geist. Todo queda dentro de /area. */
+
+/* La página no lleva el header, el footer ni el fondo de Solund. */
+:global(body):has(.root) {
+  background: #fff;
+  color: #0b0d12;
+}
+:global(body):has(.root) > header,
+:global(body):has(.root) > footer {
+  display: none;
+}
+
+.root {
+  --ink: #0b0d12;
+  --gray: #5f6673;
+  --soft: #9298a4;
+  --line: #e4e7ec;
+  --wash: #f3f4f6;
+  background: #fff;
+  color: var(--ink);
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.root ::selection {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ── Primera pantalla ─────────────────────────────────────────────── */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 20px 0;
+}
+
+.wordmark {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 28px;
+}
+
+.title {
+  margin-top: 10px;
+  font-size: clamp(29px, 8.6vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.title span {
+  display: block;
+  color: var(--soft);
+}
+
+.lede {
+  margin-top: 8px;
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 21px;
+  text-wrap: pretty;
+}
+
+.lede strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* La tarjeta negra toma lo que sobra: campo y botón quedan a la vista
+   también en el navegador de Instagram de un iPhone chico. */
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(170px, calc(100svh - 350px), 440px);
+  margin: 14px 0 12px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--ink);
+}
+
+.letters {
+  position: relative;
+  height: 91%;
+  aspect-ratio: 780 / 1169;
+}
+
+.layer {
+  position: absolute;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .area,
+  .scrolling,
+  .no {
+    animation: fall 0.62s cubic-bezier(0.45, 0, 0.3, 1) both;
+  }
+  .area {
+    --tilt: -3deg;
+    animation-delay: 0.2s;
+  }
+  .scrolling {
+    --tilt: 4deg;
+    animation-delay: 0.4s;
+  }
+  .no {
+    --tilt: -5deg;
+    animation-delay: 0.6s;
+  }
+}
+
+@keyframes fall {
+  from {
+    opacity: 0;
+    transform: translateY(-90px) rotate(var(--tilt));
+  }
+  30% {
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(3px) rotate(0.5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ── Formulario ───────────────────────────────────────────────────── */
+
+.join {
+  scroll-margin-top: 16px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form input[type="email"],
+.form button {
+  width: 100%;
+  height: 52px;
+  border-radius: 26px;
+  font: inherit;
+  font-size: 17px; /* menos de 16 px hace zoom en iOS */
+  letter-spacing: -0.01em;
+}
+
+.form input[type="email"] {
+  appearance: none;
+  border: 1px solid transparent;
+  background: var(--wash);
+  padding: 0 20px;
+  color: var(--ink);
+}
+
+.form input[type="email"]::placeholder {
+  color: #656c79;
+}
+
+.form input[type="email"][aria-invalid="true"] {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+.form button {
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.form button:active {
+  background: #2a2e37;
+}
+
+.note,
+.problem {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.note {
+  color: var(--gray);
+}
+
+.note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.problem {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 112px;
+  justify-content: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 26px;
+  padding: 16px 20px;
+  text-align: center;
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.done strong {
+  color: var(--ink);
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  line-height: 26px;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Debajo ───────────────────────────────────────────────────────── */
+
+.how {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 80px 20px 72px;
+}
+
+.how h2 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.how ol {
+  margin-top: 28px;
+  list-style: none;
+  counter-reset: step;
+}
+
+.how li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  counter-increment: step;
+}
+
+.how li::before {
+  content: counter(step);
+  grid-row: span 2;
+  color: var(--soft);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.how h3 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 24px;
+}
+
+.how li p {
+  margin-top: 4px;
+  color: var(--gray);
+  font-size: 16px;
+  line-height: 23px;
+}
+
+.screen {
+  background: var(--wash);
+  padding: 56px 20px 40px;
+}
+
+.screen figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.phone {
+  width: min(100%, 320px);
+  height: auto;
+  border-radius: 44px;
+}
+
+.screen figcaption {
+  margin-top: 18px;
+  color: var(--gray);
+  font-size: 14px;
+  text-align: center;
+}
+
+.end {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 56px 20px max(32px, env(safe-area-inset-bottom));
+}
+
+.end > p {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 28px;
+  text-wrap: pretty;
+}
+
+.again {
+  display: inline-block;
+  margin-top: 20px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.links a {
+  padding: 8px 0;
+}
+
+/* ── Escritorio ───────────────────────────────────────────────────── */
+
+@media (min-width: 900px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 480px) minmax(0, 480px);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      ". stage"
+      "head stage"
+      "join stage"
+      ". stage";
+    justify-content: space-between;
+    column-gap: 64px;
+    max-width: 1132px;
+    min-height: min(100svh, 900px);
+    padding: 40px 32px;
+  }
+
+  .head {
+    grid-area: head;
+  }
+
+  .title {
+    margin-top: 28px;
+    font-size: clamp(38px, 4vw, 48px);
+    line-height: 1.08;
+  }
+
+  .lede {
+    margin-top: 18px;
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .letters {
+    height: 86%;
+  }
+
+  .stage {
+    grid-area: stage;
+    height: 100%;
+    max-height: 760px;
+    align-self: center;
+    margin: 0;
+    border-radius: 40px;
+  }
+
+  .join {
+    grid-area: join;
+    margin-top: 28px;
+  }
+
+  .note,
+  .problem {
+    text-align: left;
+    padding-left: 20px;
+  }
+
+  .how {
+    max-width: 1132px;
+    padding: 112px 32px;
+  }
+
+  .how ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 40px;
+  }
+
+  .how li {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .how li::before {
+    grid-row: auto;
+    margin-bottom: 20px;
+  }
+
+  .end {
+    max-width: 640px;
+    padding-top: 80px;
+  }
+}
