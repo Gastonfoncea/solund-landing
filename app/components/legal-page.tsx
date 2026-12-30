@@ -8,10 +8,12 @@ import { SITE } from "@/app/lib/site";
 export function LegalPage({
   title,
   intro,
+  updated = SITE.legalUpdated,
   children,
 }: {
   title: string;
   intro: string;
+  updated?: string;
   children: ReactNode;
 }) {
   return (
@@ -24,7 +26,7 @@ export function LegalPage({
           {intro}
         </p>
         <p className="mt-6 text-sm text-muted">
-          Last updated {SITE.legalUpdated} · {SITE.name} is made by{" "}
+          Last updated {updated} · {SITE.name} is made by{" "}
           {SITE.legalEntity}
         </p>
       </header>
@@ -46,14 +48,16 @@ export function LegalPage({
 }
 
 export function Section({
+  id,
   title,
   children,
 }: {
+  id?: string;
   title: string;
   children: ReactNode;
 }) {
   return (
-    <section>
+    <section id={id} className={id ? "scroll-mt-8" : undefined}>
       <h2 className="font-display text-xl font-extrabold tracking-[-0.02em] sm:text-2xl">
         {title}
       </h2>

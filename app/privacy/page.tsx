@@ -14,7 +14,8 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      intro="Solund does not require an account. Alarm settings and detailed morning history are stored on your iPhone. We use RevenueCat for subscriptions and TelemetryDeck to understand feature usage and diagnose problems. This page explains what stays on your device and what is sent to those providers."
+      updated="December 30, 2026"
+      intro="Solund does not require an account. Alarm settings and detailed morning history are stored on your iPhone. We use RevenueCat for subscriptions and TelemetryDeck to understand feature usage and diagnose problems. This page explains what stays on your device and what is sent to those providers. It also covers the waitlist for Area, another app we are building, on this website."
     >
       <Section title="The short version">
         <List
@@ -148,6 +149,37 @@ export default function Privacy() {
           delayed delivery can be distinguished from current activity.
           An update may also send a one-time summary of completed mornings
           already recorded locally.
+        </p>
+      </Section>
+
+      <Section id="area-waitlist" title="Area waitlist">
+        <p>
+          Area is an app we are building. If you join its waitlist at
+          solund.app/area, we save your email address, the date and time you
+          signed up, the country your connection appears to come from, and which
+          link brought you to the page (our Instagram message, our Instagram
+          profile, or other). We do not add your IP address or your Instagram
+          username to the list.
+        </p>
+        <p>
+          We use it only to email you about Area. We do not sell it or share it
+          for advertising.
+        </p>
+        <p>
+          The list is kept in a private Google Sheets spreadsheet, so Google
+          stores it for us. Our hosting provider, Vercel, receives the form and,
+          as with any website, processes technical request data such as your IP
+          address.
+        </p>
+        <p>
+          To have your email removed, write to{" "}
+          <a
+            href={`mailto:${SITE.supportEmail}`}
+            className="text-ink underline decoration-faint underline-offset-4 transition-colors hover:decoration-signal"
+          >
+            {SITE.supportEmail}
+          </a>{" "}
+          from that address and we will delete it from the list.
         </p>
       </Section>
 

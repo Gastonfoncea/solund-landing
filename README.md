@@ -12,7 +12,7 @@ sitio es un bloqueante de lanzamiento, no un extra de marketing.
 ## Stack
 
 Next.js 16 (App Router, Turbopack) · React 19 · Tailwind CSS 4 · TypeScript.
-Todas las rutas son estáticas — no hay backend ni base de datos.
+Las páginas son estáticas. El backend son dos rutas: la redirección con conteo (`/s/[codigo]`, `/download`) y el alta en la lista de espera de AREA (`/area/waitlist`), las dos contra Apps Script.
 
 | Ruta | Qué es |
 | --- | --- |
@@ -21,6 +21,7 @@ Todas las rutas son estáticas — no hay backend ni base de datos.
 | `/privacy` | Privacy Policy |
 | `/terms` | Terms of Use |
 | `/how-to-stop-scrolling-in-bed`, `/best-app-blockers-for-mornings`, `/solund-vs-opal`, `/solund-vs-brick` | Guías por intención (STE-154). Registro en `app/lib/guides.ts`, plantilla en `app/components/guide-page.tsx` |
+| `/area` | Lista de espera de AREA, con identidad propia y `noindex`. Planilla: `docs/area-waitlist/` |
 | `/llms.txt` | Resumen para agentes; sale de `app/lib/facts.ts` y del registro de guías |
 
 Los hechos de "Solund at a glance" (home) y de `/llms.txt` salen de
