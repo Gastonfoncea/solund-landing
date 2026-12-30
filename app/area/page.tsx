@@ -44,12 +44,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
-/* Cada capa va donde estaba en el render original (lienzo de 780x1169).
+/* Cada capa va donde estaba en el render original (lienzo de 776x1158).
    El orden del DOM es el de apilado; el de caída lo dan los delays. */
 const LAYERS = [
-  { id: "apps", src: apps, x: 156, y: 988 },
-  { id: "area", src: area, x: 73, y: 664 },
-  { id: "scrolling", src: scrolling, x: 83, y: 476 },
+  { id: "apps", src: apps, x: 156, y: 977 },
+  { id: "area", src: area, x: 73, y: 653 },
+  { id: "scrolling", src: scrolling, x: 86, y: 478 },
   { id: "no", src: no, x: 0, y: 0 },
 ] as const;
 
@@ -93,9 +93,9 @@ export default function Area() {
                 alt=""
                 className={`${styles.layer} ${styles[l.id]}`}
                 style={{
-                  left: `${(l.x / 780) * 100}%`,
-                  top: `${(l.y / 1169) * 100}%`,
-                  width: `${(l.src.width / 780) * 100}%`,
+                  left: `${(l.x / 776) * 100}%`,
+                  top: `${(l.y / 1158) * 100}%`,
+                  width: `${(l.src.width / 776) * 100}%`,
                 }}
                 sizes="(min-width: 900px) 420px, 240px"
                 loading="eager"
