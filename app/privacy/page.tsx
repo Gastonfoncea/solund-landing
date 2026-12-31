@@ -15,7 +15,7 @@ export default function Privacy() {
     <LegalPage
       title="Privacy Policy"
       updated="December 30, 2026"
-      intro="Solund does not require an account. Alarm settings and detailed morning history are stored on your iPhone. We use RevenueCat for subscriptions and TelemetryDeck to understand feature usage and diagnose problems. This page explains what stays on your device and what is sent to those providers. It also covers the waitlist for Area, another app we are building, on this website."
+      intro="Solund does not require an account. Alarm settings and detailed morning history are stored on your iPhone. We use RevenueCat for subscriptions and TelemetryDeck to understand feature usage and diagnose problems. This page explains what stays on your device and what is sent to those providers. It also covers the waitlist on this website for an app we are building that blocks your feeds in the places you pick."
     >
       <Section title="The short version">
         <List
@@ -152,17 +152,17 @@ export default function Privacy() {
         </p>
       </Section>
 
-      <Section id="area-waitlist" title="Area waitlist">
+      <Section id="waitlist" title="Waitlist">
         <p>
-          Area is an app we are building. If you join its waitlist at
-          solund.app/area, we save your email address, the date and time you
+          This is the waitlist for an app we are building that blocks your feeds
+          in the places you pick. If you join it at solund.app/waitlist, we save your email address, the date and time you
           signed up, the country your connection appears to come from, and which
           link brought you to the page (our Instagram message, our Instagram
           profile, or other). We do not add your IP address or your Instagram
           username to the list.
         </p>
         <p>
-          We use it only to email you about Area. We do not sell it or share it
+          We use it only to email you about that app. We do not sell it or share it
           for advertising.
         </p>
         <p>

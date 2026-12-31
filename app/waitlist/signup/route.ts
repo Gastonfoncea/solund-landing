@@ -6,7 +6,7 @@ import {
   normalizarPais,
 } from "@/app/lib/waitlist";
 
-/* Alta en la lista de espera de AREA. Ver app/lib/waitlist.ts. */
+/* Alta en la lista de espera (/waitlist). Ver app/lib/waitlist.ts. */
 
 type Motivo = "request" | "email" | "unavailable";
 

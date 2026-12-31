@@ -1,10 +1,10 @@
-# Lista de espera de AREA: conectar la planilla (5 minutos)
+# Lista de espera: conectar la planilla (5 minutos)
 
-La página `solund.app/area` no anota a nadie hasta que hagas esto. Mientras
+La página `solund.app/waitlist` no anota a nadie hasta que hagas esto. Mientras
 falte, quien deja su mail ve un error (nunca un "listo" falso).
 
 1. **Planilla nueva.** En Google Drive creá una planilla en blanco llamada
-   `AREA waitlist`. No la compartas con nadie ni actives "cualquiera con el
+   `Waitlist`. No la compartas con nadie ni actives "cualquiera con el
    enlace". No uses la de outliers.
 2. **Secreto.** En una terminal corré `openssl rand -hex 32` y copiá el
    resultado. Guardalo en tu gestor de contraseñas; no lo pegues en el repo.
@@ -24,13 +24,13 @@ falte, quien deja su mail ve un error (nunca un "listo" falso).
    - `WAITLIST_SECRET`: el mismo secreto.
 7. **Deploy.** Las variables valen a partir del siguiente deploy (Deployments >
    Redeploy, o el merge de la rama).
-8. **Probar.** Abrí `solund.app/area?from=ig-bio`, anotá un mail tuyo y mirá
+8. **Probar.** Abrí `solund.app/waitlist?from=ig-bio`, anotá un mail tuyo y mirá
    que aparezca una fila en la hoja `Waitlist`. Después borrala.
 
 Si cambiás el código del script: Implementar > Administrar implementaciones >
 editar (lápiz) > Versión: nueva. Así la URL no cambia.
 
-**Link para el mensaje de Instagram:** `https://www.solund.app/area?from=ig-dm`
+**Link para el mensaje de Instagram:** `https://www.solund.app/waitlist?from=ig-dm`
 (en la bio, `?from=ig-bio`). Sin `from` se guarda como `otro`.
 
 **Si alguien pide que lo borren:** borrá su fila en la planilla.

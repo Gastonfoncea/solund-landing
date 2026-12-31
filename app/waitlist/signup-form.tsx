@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { normalizarEmail } from "@/app/lib/waitlist";
-import styles from "./area.module.css";
+import styles from "./waitlist.module.css";
 
 type Estado = "inicial" | "enviando" | "listo" | "invalido" | "error";
 
@@ -41,7 +41,7 @@ export function SignupForm() {
     }
     setEstado("enviando");
     try {
-      const res = await fetch("/area/waitlist", {
+      const res = await fetch("/waitlist/signup", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -108,7 +108,7 @@ export function SignupForm() {
         {estado === "listo" ? (
           <p ref={listo} tabIndex={-1} className={styles.done}>
             <strong>You’re on the list.</strong>
-            We’ll email you when you can try Area.
+            We’ll email you when you can try it.
           </p>
         ) : (
           <p
@@ -117,12 +117,7 @@ export function SignupForm() {
             {estado === "enviando" && (
               <span className={styles.srOnly}>Sending your email.</span>
             )}
-            {MENSAJES[estado] ?? (
-              <>
-                Only for news about Area.{" "}
-                <a href="/privacy#area-waitlist">Privacy</a>
-              </>
-            )}
+            {MENSAJES[estado] ?? <a href="/privacy#waitlist">Privacy</a>}
           </p>
         )}
       </div>

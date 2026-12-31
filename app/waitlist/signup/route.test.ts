@@ -4,7 +4,7 @@ import { POST } from "./route";
 const URL_SCRIPT = "https://script.test/exec";
 
 const req = (cuerpo: unknown, tipo = "application/json") =>
-  new Request("https://solund.app/area/waitlist", {
+  new Request("https://solund.app/waitlist/signup", {
     method: "POST",
     headers: {
       "content-type": tipo,
@@ -36,7 +36,7 @@ afterEach(() => {
   delete process.env.WAITLIST_SECRET;
 });
 
-describe("POST /area/waitlist", () => {
+describe("POST /waitlist/signup", () => {
   it("guarda solo ts, email, origen y país, con el secreto", async () => {
     const res = await POST(req(VALIDO));
     expect(res.status).toBe(200);

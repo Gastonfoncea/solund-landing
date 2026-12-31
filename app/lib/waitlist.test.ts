@@ -6,8 +6,8 @@ import { normalizarEmail, normalizarOrigen, normalizarPais } from "./waitlist";
 
 describe("normalizarEmail", () => {
   it("recorta y pasa a minúsculas", () => {
-    expect(normalizarEmail("  Ana.Paz+area@Mail.Example.com ")).toBe(
-      "ana.paz+area@mail.example.com",
+    expect(normalizarEmail("  Ana.Paz+news@Mail.Example.com ")).toBe(
+      "ana.paz+news@mail.example.com",
     );
   });
 
@@ -83,7 +83,7 @@ function cargarScript(secreto: string | null = "s3") {
   });
   vm.runInContext(
     readFileSync(
-      path.resolve(__dirname, "../../docs/area-waitlist/waitlist.gs"),
+      path.resolve(__dirname, "../../docs/waitlist/waitlist.gs"),
       "utf8",
     ),
     contexto,

@@ -1,6 +1,6 @@
 /*
- * Lista de espera de AREA (/area). Lógica pura, sin Next, para probarla sola.
- * La fila {ts, email, origen, pais} la recibe docs/area-waitlist/waitlist.gs.
+ * Lista de espera (/waitlist). Lógica pura, sin Next, para probarla sola.
+ * La fila {ts, email, origen, pais} la recibe docs/waitlist/waitlist.gs.
  * No se guarda IP ni user agent, y el mail nunca se loguea.
  */
 

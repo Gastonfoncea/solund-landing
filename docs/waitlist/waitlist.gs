@@ -1,5 +1,5 @@
 /*
- * Lista de espera de AREA (solund.app/area).
+ * Lista de espera (solund.app/waitlist).
  * Va pegado en una planilla de Google PRIVADA y propia (Extensiones > Apps
  * Script), nunca en la de outliers. Instructivo: README.md de esta carpeta.
  *
